@@ -55,3 +55,10 @@
    ```powershell
    dotnet run --project MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
    ```
+
+## Kiểm thử API bằng Swagger UI
+
+1. Mở trình duyệt tại `https://localhost:7002/swagger` (hoặc `http://localhost:5238/swagger`; Visual Studio sẽ tự động mở khi chạy API).
+2. Gọi endpoint `POST /api/auth/login` với dữ liệu mẫu `{"username":"admin","password":"123456"}` và sao chép chuỗi `token` trả về.
+3. Nhấn nút **Authorize** ở góc trên bên phải, dán chuỗi token vừa sao chép vào ô nhập (không cần gõ tiền tố `Bearer`) rồi nhấn **Authorize** -> **Close**.
+4. Thực hiện kiểm thử các endpoint được bảo vệ như `/api/categories` và `/api/customers`.
