@@ -4,9 +4,10 @@
 
 ## Cấu trúc Solution
 
-- `MiniSupermarket.slnx`: Solution tổng hợp.
-- `MiniSupermarket.API`: ASP.NET Core Web API (.NET 8.0) bảo mật bằng JWT Bearer Authentication & Role-based Authorization.
-- `MiniSupermarket.WinForms`: Ứng dụng Windows Forms (.NET 8.0) kết nối REST API với `HttpClient` đính kèm Bearer Token.
+- `Buoi-2/`: Toàn bộ mã nguồn Buổi 2 (JWT, phân quyền, validation).
+- `Buoi-2/MiniSupermarket.slnx`: Solution tổng hợp.
+- `Buoi-2/MiniSupermarket.API`: ASP.NET Core Web API (.NET 8.0) bảo mật bằng JWT Bearer Authentication & Role-based Authorization.
+- `Buoi-2/MiniSupermarket.WinForms`: Ứng dụng Windows Forms (.NET 8.0) kết nối REST API với `HttpClient` đính kèm Bearer Token.
 
 ## Các chức năng đã hoàn thành (Buổi 1 & Buổi 2)
 
@@ -48,12 +49,12 @@
 
 1. Khởi chạy Backend:
    ```powershell
-   dotnet run --project MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http
+   dotnet run --project Buoi-2/MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http
    ```
    - API lắng nghe tại `http://localhost:5238` (Swagger UI: `http://localhost:5238/swagger`). WinForms gọi API qua địa chỉ này nên cần chạy API trước.
 2. Khởi chạy WinForms Client (trong cửa sổ khác hoặc chạy Multiple Startup Projects trong Visual Studio):
    ```powershell
-   dotnet run --project MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
+   dotnet run --project Buoi-2/MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
    ```
 
 ## Kiểm thử API bằng Swagger UI
@@ -62,6 +63,7 @@
 2. Gọi endpoint `POST /api/auth/login` với dữ liệu mẫu `{"username":"admin","password":"123456"}` và sao chép chuỗi `token` trả về.
 3. Nhấn nút **Authorize** ở góc trên bên phải, dán chuỗi token vừa sao chép vào ô nhập (không cần gõ tiền tố `Bearer`) rồi nhấn **Authorize** -> **Close**.
 4. Thực hiện kiểm thử các endpoint được bảo vệ như `/api/categories` và `/api/customers`.
+
 
 
 
