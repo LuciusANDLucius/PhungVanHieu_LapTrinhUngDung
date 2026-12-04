@@ -1,12 +1,12 @@
-# PhungVanHieu_LapTrinhUngDung — MiniSupermarket System
+﻿# PhungVanHieu_LapTrinhUngDung — MiniSupermarket System
 
 Đồ án môn học **Lập trình ứng dụng** — Hệ thống quản lý siêu thị mini gồm Backend Web API (`MiniSupermarket.API`) và Client Windows Forms (`MiniSupermarket.WinForms`).
 
 ## Cấu trúc Solution
 
 - `MiniSupermarket.slnx`: Solution tổng hợp.
-- `MiniSupermarket.API`: ASP.NET Core Web API (.NET 10) bảo mật bằng JWT Bearer Authentication & Role-based Authorization.
-- `MiniSupermarket.WinForms`: Ứng dụng Windows Forms (.NET 10) kết nối REST API với `HttpClient` đính kèm Bearer Token.
+- `MiniSupermarket.API`: ASP.NET Core Web API (.NET 8.0) bảo mật bằng JWT Bearer Authentication & Role-based Authorization.
+- `MiniSupermarket.WinForms`: Ứng dụng Windows Forms (.NET 8.0) kết nối REST API với `HttpClient` đính kèm Bearer Token.
 
 ## Các chức năng đã hoàn thành (Buổi 1 & Buổi 2)
 
@@ -62,3 +62,4 @@
 2. Gọi endpoint `POST /api/auth/login` với dữ liệu mẫu `{"username":"admin","password":"123456"}` và sao chép chuỗi `token` trả về.
 3. Nhấn nút **Authorize** ở góc trên bên phải, dán chuỗi token vừa sao chép vào ô nhập (không cần gõ tiền tố `Bearer`) rồi nhấn **Authorize** -> **Close**.
 4. Thực hiện kiểm thử các endpoint được bảo vệ như `/api/categories` và `/api/customers`.
+
