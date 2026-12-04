@@ -19,7 +19,7 @@
   - Thứ tự Middleware chuẩn: `UseAuthentication()` trước `UseAuthorization()`.
 - **`CategoriesController` (`/api/categories`)**:
   - Bảo vệ toàn bộ controller bằng `[Authorize]`.
-  - Hỗ trợ CRUD & tìm kiếm (`GET`, `GET /{id}`, `GET /search`, `POST`, `PUT /{id}`); riêng `DELETE /{id}` chỉ `Admin` được gọi (`Cashier` nhận `403`).
+  - `GET`, `GET /{id}`, `GET /search`: `Admin` và `Cashier` đều xem được. `POST`, `PUT /{id}`, `DELETE /{id}`: chỉ `Admin` (`Cashier` nhận `403`).
   - Phân quyền endpoint: `GET /api/categories/admin-dashboard` (`[Authorize(Roles = "Admin")]`) và `GET /api/categories/staff-pos` (`[Authorize(Roles = "Admin,Cashier")]`).
 - **`CustomersController` (`/api/customers`) & Model `Customer.cs`**:
   - Kiểm tra dữ liệu đầu vào tự động bằng Data Annotations (`[Required]`, `[StringLength]`, `[RegularExpression(@"^0\d{9}$")]`, `[Range(0, 1000000)]`), trả về `400 BadRequest` khi sai định dạng.
@@ -62,6 +62,7 @@
 2. Gọi endpoint `POST /api/auth/login` với dữ liệu mẫu `{"username":"admin","password":"123456"}` và sao chép chuỗi `token` trả về.
 3. Nhấn nút **Authorize** ở góc trên bên phải, dán chuỗi token vừa sao chép vào ô nhập (không cần gõ tiền tố `Bearer`) rồi nhấn **Authorize** -> **Close**.
 4. Thực hiện kiểm thử các endpoint được bảo vệ như `/api/categories` và `/api/customers`.
+
 
 
 

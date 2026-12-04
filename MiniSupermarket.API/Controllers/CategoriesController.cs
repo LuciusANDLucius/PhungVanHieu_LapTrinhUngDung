@@ -57,8 +57,9 @@ namespace MiniSupermarket.API.Controllers
             return Ok(results);
         }
 
-        // 4. Thêm mới nhóm hàng
+        // 4. Thêm mới nhóm hàng (Chỉ Admin)
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public IActionResult Create([FromBody] Category category)
         {
             int nextId = _categories.Count > 0 ? _categories.Max(c => c.CategoryId) + 1 : 1;
@@ -68,8 +69,9 @@ namespace MiniSupermarket.API.Controllers
             return CreatedAtAction(nameof(GetById), new { id = category.CategoryId }, category);
         }
 
-        // 5. Cập nhật nhóm hàng
+        // 5. Cập nhật nhóm hàng (Chỉ Admin)
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Update(int id, [FromBody] Category updatedCategory)
         {
             var existing = _categories.FirstOrDefault(c => c.CategoryId == id);
