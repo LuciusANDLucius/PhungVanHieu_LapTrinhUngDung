@@ -17,7 +17,7 @@ namespace MiniSupermarket.WinForms
     // Lớp dịch vụ hỗ trợ gọi API đăng nhập và gọi dữ liệu có gắn kèm Bearer Token
     public static class ApiClientService
     {
-        public static readonly Uri ApiBaseUri = new("https://localhost:7002/api/");
+        public static readonly Uri ApiBaseUri = new("http://localhost:5238/api/");
 
         private static readonly HttpClient _client = new()
         {

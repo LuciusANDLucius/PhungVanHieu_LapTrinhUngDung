@@ -57,8 +57,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "MiniSupermarket API v1"));
 }
 
-app.UseHttpsRedirection();
-
 // Bắt buộc gọi UseAuthentication() TRƯỚC UseAuthorization()
 app.UseAuthentication();
 app.UseAuthorization();

@@ -48,9 +48,9 @@
 
 1. Khởi chạy Backend:
    ```powershell
-   dotnet run --project MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile https
+   dotnet run --project MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http
    ```
-   - API lắng nghe tại `https://localhost:7002` (Swagger UI: `https://localhost:7002/swagger`).
+   - API lắng nghe tại `http://localhost:5238` (Swagger UI: `http://localhost:5238/swagger`). WinForms gọi API qua địa chỉ này nên cần chạy API trước.
 2. Khởi chạy WinForms Client (trong cửa sổ khác hoặc chạy Multiple Startup Projects trong Visual Studio):
    ```powershell
    dotnet run --project MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
@@ -62,4 +62,5 @@
 2. Gọi endpoint `POST /api/auth/login` với dữ liệu mẫu `{"username":"admin","password":"123456"}` và sao chép chuỗi `token` trả về.
 3. Nhấn nút **Authorize** ở góc trên bên phải, dán chuỗi token vừa sao chép vào ô nhập (không cần gõ tiền tố `Bearer`) rồi nhấn **Authorize** -> **Close**.
 4. Thực hiện kiểm thử các endpoint được bảo vệ như `/api/categories` và `/api/customers`.
+
 
