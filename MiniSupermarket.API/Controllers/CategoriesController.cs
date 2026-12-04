@@ -84,8 +84,9 @@ namespace MiniSupermarket.API.Controllers
             return Ok(existing);
         }
 
-        // 6. Xóa nhóm hàng
+        // 6. Xóa nhóm hàng (Chỉ Admin được xóa, Cashier bị chặn với mã 403)
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var existing = _categories.FirstOrDefault(c => c.CategoryId == id);
