@@ -14,7 +14,11 @@ namespace MiniSupermarket.API.Controllers
             new Category { CategoryId = 1, CategoryName = "Đồ uống", Description = "Nước giải khát, nước suối, trà đóng chai" },
             new Category { CategoryId = 2, CategoryName = "Bánh kẹo", Description = "Bánh quy, snack, kẹo các loại" },
             new Category { CategoryId = 3, CategoryName = "Gia vị", Description = "Nước mắm, dầu ăn, hạt nêm, đường" },
-            new Category { CategoryId = 4, CategoryName = "Sữa & Chế phẩm", Description = "Sữa tươi, sữa chua, phô mai" }
+            new Category { CategoryId = 4, CategoryName = "Sữa & Chế phẩm", Description = "Sữa tươi, sữa chua, phô mai" },
+            new Category { CategoryId = 5, CategoryName = "Rau củ quả", Description = "Rau xanh, củ, trái cây tươi" },
+            new Category { CategoryId = 6, CategoryName = "Thịt & Hải sản", Description = "Thịt heo, bò, gà, cá, tôm đông lạnh" },
+            new Category { CategoryId = 7, CategoryName = "Đồ gia dụng", Description = "Chén bát, khăn giấy, nước rửa chén, bột giặt" },
+            new Category { CategoryId = 8, CategoryName = "Mì & Thực phẩm khô", Description = "Mì gói, bún, phở, gạo, đồ hộp" }
         };
 
         // 1. Lấy toàn bộ danh sách nhóm hàng

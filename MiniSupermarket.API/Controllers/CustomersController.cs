@@ -37,7 +37,14 @@ namespace MiniSupermarket.API.Controllers
                 Address = "78 Cách Mạng Tháng 8, Quận 3, TP.HCM",
                 RewardPoints = 40,
                 MembershipRank = "Chuẩn"
-            }
+            },
+            new Customer { CustomerId = 4, CustomerName = "Phạm Thị Dung", PhoneNumber = "0903456789", Address = "12 Hai Bà Trưng, Quận 1, TP.HCM", RewardPoints = 800, MembershipRank = "Vàng" },
+            new Customer { CustomerId = 5, CustomerName = "Võ Minh Em", PhoneNumber = "0934567890", Address = "90 Lý Thường Kiệt, Quận 10, TP.HCM", RewardPoints = 230, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 6, CustomerName = "Đặng Quốc Phong", PhoneNumber = "0945678901", Address = "34 Trần Hưng Đạo, Quận 5, TP.HCM", RewardPoints = 15, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 7, CustomerName = "Hoàng Thu Giang", PhoneNumber = "0976789012", Address = "56 Võ Văn Tần, Quận 3, TP.HCM", RewardPoints = 610, MembershipRank = "Vàng" },
+            new Customer { CustomerId = 8, CustomerName = "Bùi Anh Hào", PhoneNumber = "0967890123", Address = "21 Phan Xích Long, Phú Nhuận, TP.HCM", RewardPoints = 120, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 9, CustomerName = "Ngô Thanh Hà", PhoneNumber = "0988901234", Address = "8 Nguyễn Trãi, Quận 5, TP.HCM", RewardPoints = 70, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 10, CustomerName = "Lý Gia Khang", PhoneNumber = "0919012345", Address = "150 Điện Biên Phủ, Bình Thạnh, TP.HCM", RewardPoints = 540, MembershipRank = "Vàng" }
         };
 
         // 1. Lấy toàn bộ danh sách khách hàng
