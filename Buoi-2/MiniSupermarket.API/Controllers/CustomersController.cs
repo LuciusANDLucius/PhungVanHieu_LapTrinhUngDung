@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MiniSupermarket.API.Models;
 
@@ -16,7 +16,7 @@ namespace MiniSupermarket.API.Controllers
                 CustomerId = 1,
                 CustomerName = "Nguyễn Văn An",
                 PhoneNumber = "0901234567",
-                Address = "123 Lê Lợi, Quận 1, TP.HCM",
+                Address = "123 Lê Lợi, Phường Bến Thành, TP.HCM",
                 RewardPoints = 150,
                 MembershipRank = "Bạc"
             },
@@ -25,7 +25,7 @@ namespace MiniSupermarket.API.Controllers
                 CustomerId = 2,
                 CustomerName = "Trần Thị Bình",
                 PhoneNumber = "0912345678",
-                Address = "45 Nguyễn Huệ, Quận 1, TP.HCM",
+                Address = "45 Nguyễn Huệ, Phường Sài Gòn, TP.HCM",
                 RewardPoints = 520,
                 MembershipRank = "Vàng"
             },
@@ -34,17 +34,17 @@ namespace MiniSupermarket.API.Controllers
                 CustomerId = 3,
                 CustomerName = "Lê Hoàng Cường",
                 PhoneNumber = "0987654321",
-                Address = "78 Cách Mạng Tháng 8, Quận 3, TP.HCM",
+                Address = "78 Cách Mạng Tháng 8, Phường Bàn Cờ, TP.HCM",
                 RewardPoints = 40,
                 MembershipRank = "Chuẩn"
             },
-            new Customer { CustomerId = 4, CustomerName = "Phạm Thị Dung", PhoneNumber = "0903456789", Address = "12 Hai Bà Trưng, Quận 1, TP.HCM", RewardPoints = 800, MembershipRank = "Vàng" },
-            new Customer { CustomerId = 5, CustomerName = "Võ Minh Em", PhoneNumber = "0934567890", Address = "90 Lý Thường Kiệt, Quận 10, TP.HCM", RewardPoints = 230, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 6, CustomerName = "Đặng Quốc Phong", PhoneNumber = "0945678901", Address = "34 Trần Hưng Đạo, Quận 5, TP.HCM", RewardPoints = 15, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 7, CustomerName = "Hoàng Thu Giang", PhoneNumber = "0976789012", Address = "56 Võ Văn Tần, Quận 3, TP.HCM", RewardPoints = 610, MembershipRank = "Vàng" },
-            new Customer { CustomerId = 8, CustomerName = "Bùi Anh Hào", PhoneNumber = "0967890123", Address = "21 Phan Xích Long, Phú Nhuận, TP.HCM", RewardPoints = 120, MembershipRank = "Bạc" },
-            new Customer { CustomerId = 9, CustomerName = "Ngô Thanh Hà", PhoneNumber = "0988901234", Address = "8 Nguyễn Trãi, Quận 5, TP.HCM", RewardPoints = 70, MembershipRank = "Chuẩn" },
-            new Customer { CustomerId = 10, CustomerName = "Lý Gia Khang", PhoneNumber = "0919012345", Address = "150 Điện Biên Phủ, Bình Thạnh, TP.HCM", RewardPoints = 540, MembershipRank = "Vàng" }
+            new Customer { CustomerId = 4, CustomerName = "Phạm Thị Dung", PhoneNumber = "0903456789", Address = "12 Hai Bà Trưng, Phường Tân Định, TP.HCM", RewardPoints = 800, MembershipRank = "Vàng" },
+            new Customer { CustomerId = 5, CustomerName = "Võ Minh Em", PhoneNumber = "0934567890", Address = "90 Lý Thường Kiệt, Phường Diên Hồng, TP.HCM", RewardPoints = 230, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 6, CustomerName = "Đặng Quốc Phong", PhoneNumber = "0945678901", Address = "34 Trần Hưng Đạo, Phường Chợ Lớn, TP.HCM", RewardPoints = 15, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 7, CustomerName = "Hoàng Thu Giang", PhoneNumber = "0976789012", Address = "56 Võ Văn Tần, Phường Xuân Hòa, TP.HCM", RewardPoints = 610, MembershipRank = "Vàng" },
+            new Customer { CustomerId = 8, CustomerName = "Bùi Anh Hào", PhoneNumber = "0967890123", Address = "21 Phan Xích Long, Phường Phú Nhuận, TP.HCM", RewardPoints = 120, MembershipRank = "Bạc" },
+            new Customer { CustomerId = 9, CustomerName = "Ngô Thanh Hà", PhoneNumber = "0988901234", Address = "8 Nguyễn Trãi, Phường Chợ Lớn, TP.HCM", RewardPoints = 70, MembershipRank = "Chuẩn" },
+            new Customer { CustomerId = 10, CustomerName = "Lý Gia Khang", PhoneNumber = "0919012345", Address = "150 Điện Biên Phủ, Phường Gia Định, TP.HCM", RewardPoints = 540, MembershipRank = "Vàng" }
         };
 
         // 1. Lấy toàn bộ danh sách khách hàng
@@ -139,3 +139,4 @@ namespace MiniSupermarket.API.Controllers
         }
     }
 }
+

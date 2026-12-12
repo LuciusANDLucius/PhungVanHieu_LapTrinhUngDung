@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Models;
 
 namespace MiniSupermarket.API.Data
@@ -56,13 +56,14 @@ namespace MiniSupermarket.API.Data
 
             // Khách hàng thân thiết của tiệm (3 khách đầu giữ đúng hạng và điểm trong đề Buổi 3)
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "12 Nguyễn Trãi, Quận 5, TP.HCM", MembershipRank = "Vàng", RewardPoints = 150 },
-                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "45 Lê Văn Sỹ, Quận 3, TP.HCM", MembershipRank = "Bạc", RewardPoints = 50 },
-                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "78 Cách Mạng Tháng 8, Quận 10, TP.HCM", MembershipRank = "Chuẩn", RewardPoints = 10 },
-                new Customer { CustomerId = 4, CustomerName = "Phạm Thu Hà", PhoneNumber = "0932211443", Address = "9 Phan Xích Long, Phú Nhuận, TP.HCM", MembershipRank = "Vàng", RewardPoints = 320 },
-                new Customer { CustomerId = 5, CustomerName = "Võ Minh Khôi", PhoneNumber = "0977665544", Address = "23 Xô Viết Nghệ Tĩnh, Bình Thạnh, TP.HCM", MembershipRank = "Bạc", RewardPoints = 85 },
-                new Customer { CustomerId = 6, CustomerName = "Đặng Ngọc Lan", PhoneNumber = "0966778899", Address = "6 Hoàng Hoa Thám, Tân Bình, TP.HCM", MembershipRank = "Chuẩn", RewardPoints = 20 }
+                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "12 Nguyễn Trãi, Phường Chợ Lớn, TP.HCM", MembershipRank = "Vàng", RewardPoints = 150 },
+                new Customer { CustomerId = 2, CustomerName = "Trần Thị B", PhoneNumber = "0918877665", Address = "45 Lê Văn Sỹ, Phường Nhiêu Lộc, TP.HCM", MembershipRank = "Bạc", RewardPoints = 50 },
+                new Customer { CustomerId = 3, CustomerName = "Lê Văn C", PhoneNumber = "0983344556", Address = "78 Cách Mạng Tháng 8, Phường Bàn Cờ, TP.HCM", MembershipRank = "Chuẩn", RewardPoints = 10 },
+                new Customer { CustomerId = 4, CustomerName = "Phạm Thu Hà", PhoneNumber = "0932211443", Address = "9 Phan Xích Long, Phường Phú Nhuận, TP.HCM", MembershipRank = "Vàng", RewardPoints = 320 },
+                new Customer { CustomerId = 5, CustomerName = "Võ Minh Khôi", PhoneNumber = "0977665544", Address = "23 Xô Viết Nghệ Tĩnh, Phường Bình Thạnh, TP.HCM", MembershipRank = "Bạc", RewardPoints = 85 },
+                new Customer { CustomerId = 6, CustomerName = "Đặng Ngọc Lan", PhoneNumber = "0966778899", Address = "6 Hoàng Hoa Thám, Phường Tân Sơn Nhất, TP.HCM", MembershipRank = "Chuẩn", RewardPoints = 20 }
             );
         }
     }
 }
+

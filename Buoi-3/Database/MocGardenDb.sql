@@ -143,12 +143,12 @@ BEGIN
     IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'CustomerId', N'Address', N'CustomerName', N'MembershipRank', N'PhoneNumber', N'RewardPoints') AND [object_id] = OBJECT_ID(N'[Customers]'))
         SET IDENTITY_INSERT [Customers] ON;
     EXEC(N'INSERT INTO [Customers] ([CustomerId], [Address], [CustomerName], [MembershipRank], [PhoneNumber], [RewardPoints])
-    VALUES (1, N''12 Nguyễn Trãi, Quận 5, TP.HCM'', N''Nguyễn Văn A'', N''Vàng'', ''0901122334'', 150),
-    (2, N''45 Lê Văn Sỹ, Quận 3, TP.HCM'', N''Trần Thị B'', N''Bạc'', ''0918877665'', 50),
-    (3, N''78 Cách Mạng Tháng 8, Quận 10, TP.HCM'', N''Lê Văn C'', N''Chuẩn'', ''0983344556'', 10),
-    (4, N''9 Phan Xích Long, Phú Nhuận, TP.HCM'', N''Phạm Thu Hà'', N''Vàng'', ''0932211443'', 320),
-    (5, N''23 Xô Viết Nghệ Tĩnh, Bình Thạnh, TP.HCM'', N''Võ Minh Khôi'', N''Bạc'', ''0977665544'', 85),
-    (6, N''6 Hoàng Hoa Thám, Tân Bình, TP.HCM'', N''Đặng Ngọc Lan'', N''Chuẩn'', ''0966778899'', 20)');
+    VALUES (1, N''12 Nguyễn Trãi, Phường Chợ Lớn, TP.HCM'', N''Nguyễn Văn A'', N''Vàng'', ''0901122334'', 150),
+    (2, N''45 Lê Văn Sỹ, Phường Nhiêu Lộc, TP.HCM'', N''Trần Thị B'', N''Bạc'', ''0918877665'', 50),
+    (3, N''78 Cách Mạng Tháng 8, Phường Bàn Cờ, TP.HCM'', N''Lê Văn C'', N''Chuẩn'', ''0983344556'', 10),
+    (4, N''9 Phan Xích Long, Phường Phú Nhuận, TP.HCM'', N''Phạm Thu Hà'', N''Vàng'', ''0932211443'', 320),
+    (5, N''23 Xô Viết Nghệ Tĩnh, Phường Bình Thạnh, TP.HCM'', N''Võ Minh Khôi'', N''Bạc'', ''0977665544'', 85),
+    (6, N''6 Hoàng Hoa Thám, Phường Tân Sơn Nhất, TP.HCM'', N''Đặng Ngọc Lan'', N''Chuẩn'', ''0966778899'', 20)');
     IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'CustomerId', N'Address', N'CustomerName', N'MembershipRank', N'PhoneNumber', N'RewardPoints') AND [object_id] = OBJECT_ID(N'[Customers]'))
         SET IDENTITY_INSERT [Customers] OFF;
 END;
@@ -166,4 +166,5 @@ GO
 
 COMMIT;
 GO
+
 
