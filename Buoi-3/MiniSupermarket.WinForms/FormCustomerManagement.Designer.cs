@@ -1,4 +1,4 @@
-namespace MiniSupermarket.WinForms
+﻿namespace MiniSupermarket.WinForms
 {
     partial class FormCustomerManagement
     {
@@ -197,7 +197,7 @@ namespace MiniSupermarket.WinForms
             Controls.Add(lblId);
             Name = "FormCustomerManagement";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Quản lý Khách hàng - MiniSupermarket";
+            Text = "Mộc Garden - Quản lý Khách hàng";
             Load += FormCustomerManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).EndInit();
             ResumeLayout(false);
@@ -205,3 +205,4 @@ namespace MiniSupermarket.WinForms
         }
     }
 }
+

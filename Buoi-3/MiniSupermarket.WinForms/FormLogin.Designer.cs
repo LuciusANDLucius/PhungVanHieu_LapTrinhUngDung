@@ -1,4 +1,4 @@
-namespace MiniSupermarket.WinForms
+﻿namespace MiniSupermarket.WinForms
 {
     partial class FormLogin
     {
@@ -32,11 +32,11 @@ namespace MiniSupermarket.WinForms
             // lblTitle
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblTitle.Location = new Point(65, 25);
+            lblTitle.Location = new Point(75, 25);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(270, 25);
             lblTitle.TabIndex = 0;
-            lblTitle.Text = "ĐĂNG NHẬP HỆ THỐNG";
+            lblTitle.Text = "MỘC GARDEN - ĐĂNG NHẬP";
 
             // lblUser
             lblUser.AutoSize = true;
@@ -80,7 +80,7 @@ namespace MiniSupermarket.WinForms
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(394, 231);
+            ClientSize = new Size(414, 231);
             Controls.Add(btnLogin);
             Controls.Add(txtPass);
             Controls.Add(lblPass);
@@ -91,9 +91,11 @@ namespace MiniSupermarket.WinForms
             MaximizeBox = false;
             Name = "FormLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Đăng nhập - MiniSupermarket";
+            Text = "Đăng nhập - Tiệm Rau củ quả sạch Mộc Garden";
             ResumeLayout(false);
             PerformLayout();
         }
     }
 }
+
+

@@ -46,32 +46,38 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CategoryId = 1,
-                            CategoryName = "Bánh kẹo & Đồ ăn vặt",
-                            Description = "Snack, bánh quy, kẹo dẻo"
+                            CategoryName = "Rau ăn lá",
+                            Description = "Cải xanh, xà lách, rau muống, cải ngọt trồng hữu cơ"
                         },
                         new
                         {
                             CategoryId = 2,
-                            CategoryName = "Nước giải khát & Trà",
-                            Description = "Nước ngọt, nước khoáng, trà"
+                            CategoryName = "Củ & Rễ",
+                            Description = "Cà rốt, khoai tây, củ dền, khoai lang"
                         },
                         new
                         {
                             CategoryId = 3,
-                            CategoryName = "Sữa & Sản phẩm từ sữa",
-                            Description = "Sữa tươi, sữa chua, phô mai"
+                            CategoryName = "Quả & Cà",
+                            Description = "Cà chua, dưa leo, bí đỏ, ớt chuông"
                         },
                         new
                         {
                             CategoryId = 4,
-                            CategoryName = "Mì gói & Thực phẩm ăn liền",
-                            Description = "Mì ăn liền, phở khô, cháo gói"
+                            CategoryName = "Trái cây sạch",
+                            Description = "Cam, ổi, chuối, bơ theo mùa"
                         },
                         new
                         {
                             CategoryId = 5,
-                            CategoryName = "Gia vị & Dầu ăn",
-                            Description = "Nước mắm, hạt nêm, dầu thực vật"
+                            CategoryName = "Nấm & Đậu",
+                            Description = "Nấm rơm, nấm hương, đậu hũ, giá đỗ"
+                        },
+                        new
+                        {
+                            CategoryId = 6,
+                            CategoryName = "Rau thơm & Gia vị",
+                            Description = "Hành lá, ngò rí, gừng, sả, ớt"
                         });
                 });
 
@@ -117,6 +123,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
+                            Address = "12 Nguyễn Trãi, Quận 5, TP.HCM",
                             CustomerName = "Nguyễn Văn A",
                             MembershipRank = "Vàng",
                             PhoneNumber = "0901122334",
@@ -125,6 +132,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 2,
+                            Address = "45 Lê Văn Sỹ, Quận 3, TP.HCM",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
                             PhoneNumber = "0918877665",
@@ -133,10 +141,38 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 3,
+                            Address = "78 Cách Mạng Tháng 8, Quận 10, TP.HCM",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
                             RewardPoints = 10
+                        },
+                        new
+                        {
+                            CustomerId = 4,
+                            Address = "9 Phan Xích Long, Phú Nhuận, TP.HCM",
+                            CustomerName = "Phạm Thu Hà",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0932211443",
+                            RewardPoints = 320
+                        },
+                        new
+                        {
+                            CustomerId = 5,
+                            Address = "23 Xô Viết Nghệ Tĩnh, Bình Thạnh, TP.HCM",
+                            CustomerName = "Võ Minh Khôi",
+                            MembershipRank = "Bạc",
+                            PhoneNumber = "0977665544",
+                            RewardPoints = 85
+                        },
+                        new
+                        {
+                            CustomerId = 6,
+                            Address = "6 Hoàng Hoa Thám, Tân Bình, TP.HCM",
+                            CustomerName = "Đặng Ngọc Lan",
+                            MembershipRank = "Chuẩn",
+                            PhoneNumber = "0966778899",
+                            RewardPoints = 20
                         });
                 });
 
@@ -172,6 +208,170 @@ namespace MiniSupermarket.API.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            Barcode = "8936001000011",
+                            CategoryId = 1,
+                            Price = 18000m,
+                            ProductName = "Cải xanh hữu cơ (bó 500g)",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            Barcode = "8936001000028",
+                            CategoryId = 1,
+                            Price = 25000m,
+                            ProductName = "Xà lách lô lô xanh (500g)",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            Barcode = "8936001000035",
+                            CategoryId = 1,
+                            Price = 12000m,
+                            ProductName = "Rau muống sạch (bó 400g)",
+                            StockQuantity = 50
+                        },
+                        new
+                        {
+                            ProductId = 4,
+                            Barcode = "8936001000042",
+                            CategoryId = 2,
+                            Price = 28000m,
+                            ProductName = "Cà rốt Đà Lạt (kg)",
+                            StockQuantity = 60
+                        },
+                        new
+                        {
+                            ProductId = 5,
+                            Barcode = "8936001000059",
+                            CategoryId = 2,
+                            Price = 32000m,
+                            ProductName = "Khoai tây Đà Lạt (kg)",
+                            StockQuantity = 70
+                        },
+                        new
+                        {
+                            ProductId = 6,
+                            Barcode = "8936001000066",
+                            CategoryId = 2,
+                            Price = 35000m,
+                            ProductName = "Củ dền đỏ (kg)",
+                            StockQuantity = 25
+                        },
+                        new
+                        {
+                            ProductId = 7,
+                            Barcode = "8936001000073",
+                            CategoryId = 3,
+                            Price = 45000m,
+                            ProductName = "Cà chua bi (hộp 500g)",
+                            StockQuantity = 35
+                        },
+                        new
+                        {
+                            ProductId = 8,
+                            Barcode = "8936001000080",
+                            CategoryId = 3,
+                            Price = 30000m,
+                            ProductName = "Dưa leo baby (kg)",
+                            StockQuantity = 45
+                        },
+                        new
+                        {
+                            ProductId = 9,
+                            Barcode = "8936001000097",
+                            CategoryId = 3,
+                            Price = 22000m,
+                            ProductName = "Bí đỏ hồ lô (kg)",
+                            StockQuantity = 20
+                        },
+                        new
+                        {
+                            ProductId = 10,
+                            Barcode = "8936001000103",
+                            CategoryId = 4,
+                            Price = 38000m,
+                            ProductName = "Cam sành (kg)",
+                            StockQuantity = 55
+                        },
+                        new
+                        {
+                            ProductId = 11,
+                            Barcode = "8936001000110",
+                            CategoryId = 4,
+                            Price = 42000m,
+                            ProductName = "Ổi lê Đài Loan (kg)",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 12,
+                            Barcode = "8936001000127",
+                            CategoryId = 4,
+                            Price = 65000m,
+                            ProductName = "Bơ sáp (kg)",
+                            StockQuantity = 18
+                        },
+                        new
+                        {
+                            ProductId = 13,
+                            Barcode = "8936001000134",
+                            CategoryId = 5,
+                            Price = 38000m,
+                            ProductName = "Nấm rơm tươi (hộp 300g)",
+                            StockQuantity = 22
+                        },
+                        new
+                        {
+                            ProductId = 14,
+                            Barcode = "8936001000141",
+                            CategoryId = 5,
+                            Price = 8000m,
+                            ProductName = "Đậu hũ non (hộp)",
+                            StockQuantity = 80
+                        },
+                        new
+                        {
+                            ProductId = 15,
+                            Barcode = "8936001000158",
+                            CategoryId = 5,
+                            Price = 10000m,
+                            ProductName = "Giá đỗ sạch (500g)",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 16,
+                            Barcode = "8936001000165",
+                            CategoryId = 6,
+                            Price = 6000m,
+                            ProductName = "Hành lá (bó 100g)",
+                            StockQuantity = 90
+                        },
+                        new
+                        {
+                            ProductId = 17,
+                            Barcode = "8936001000172",
+                            CategoryId = 6,
+                            Price = 7000m,
+                            ProductName = "Sả cây (bó 200g)",
+                            StockQuantity = 60
+                        },
+                        new
+                        {
+                            ProductId = 18,
+                            Barcode = "8936001000189",
+                            CategoryId = 6,
+                            Price = 20000m,
+                            ProductName = "Gừng tươi (500g)",
+                            StockQuantity = 35
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.Product", b =>

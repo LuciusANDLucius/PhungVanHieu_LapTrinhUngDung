@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -36,7 +36,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "MiniSupermarket API", Version = "v1", Description = "API quản lý siêu thị mini - bảo mật JWT" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Mộc Garden API", Version = "v1", Description = "API quản lý kho hàng và bán hàng - Tiệm Rau củ quả sạch Mộc Garden (JWT)" });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Type = SecuritySchemeType.Http,
@@ -63,7 +63,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "MiniSupermarket API v1"));
+    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Mộc Garden API v1"));
 }
 
 // Bắt buộc gọi UseAuthentication() TRƯỚC UseAuthorization()
@@ -73,3 +73,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+

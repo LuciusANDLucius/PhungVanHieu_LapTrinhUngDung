@@ -1,4 +1,4 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 
 namespace MiniSupermarket.WinForms
 {
@@ -26,7 +26,7 @@ namespace MiniSupermarket.WinForms
             }
 
             // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
-            this.Text = $"Quản lý Khách hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
+            this.Text = $"Mộc Garden - Quản lý Khách hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
             await LoadCustomersAsync();
         }
 
@@ -229,3 +229,4 @@ namespace MiniSupermarket.WinForms
         }
     }
 }
+

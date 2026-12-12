@@ -34,9 +34,12 @@ namespace MiniSupermarket.API.Migrations
                 columns: new[] { "CustomerId", "Address", "CustomerName", "MembershipRank", "PhoneNumber", "RewardPoints" },
                 values: new object[,]
                 {
-                    { 1, null, "Nguyễn Văn A", "Vàng", "0901122334", 150 },
-                    { 2, null, "Trần Thị B", "Bạc", "0918877665", 50 },
-                    { 3, null, "Lê Văn C", "Chuẩn", "0983344556", 10 }
+                    { 1, "12 Nguyễn Trãi, Quận 5, TP.HCM", "Nguyễn Văn A", "Vàng", "0901122334", 150 },
+                    { 2, "45 Lê Văn Sỹ, Quận 3, TP.HCM", "Trần Thị B", "Bạc", "0918877665", 50 },
+                    { 3, "78 Cách Mạng Tháng 8, Quận 10, TP.HCM", "Lê Văn C", "Chuẩn", "0983344556", 10 },
+                    { 4, "9 Phan Xích Long, Phú Nhuận, TP.HCM", "Phạm Thu Hà", "Vàng", "0932211443", 320 },
+                    { 5, "23 Xô Viết Nghệ Tĩnh, Bình Thạnh, TP.HCM", "Võ Minh Khôi", "Bạc", "0977665544", 85 },
+                    { 6, "6 Hoàng Hoa Thám, Tân Bình, TP.HCM", "Đặng Ngọc Lan", "Chuẩn", "0966778899", 20 }
                 });
         }
 

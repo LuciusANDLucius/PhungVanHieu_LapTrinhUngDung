@@ -1,4 +1,4 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 
 namespace MiniSupermarket.WinForms
 {
@@ -19,7 +19,7 @@ namespace MiniSupermarket.WinForms
 
         private async void FormCategoryManagement_Load(object sender, EventArgs e)
         {
-            this.Text = $"Quản lý Nhóm hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
+            this.Text = $"Mộc Garden - Quản lý Nhóm hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
             if (SessionManager.CurrentRole != "Admin")
             {
                 btnAdd.Enabled = false;
@@ -216,3 +216,4 @@ namespace MiniSupermarket.WinForms
         }
     }
 }
+

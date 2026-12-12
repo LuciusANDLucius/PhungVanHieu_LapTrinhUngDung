@@ -1,4 +1,4 @@
-namespace MiniSupermarket.WinForms
+﻿namespace MiniSupermarket.WinForms
 {
     partial class FormCategoryManagement
     {
@@ -153,7 +153,7 @@ namespace MiniSupermarket.WinForms
             Controls.Add(lblName);
             Name = "FormCategoryManagement";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Quản lý Nhóm hàng - MiniSupermarket";
+            Text = "Mộc Garden - Quản lý Nhóm hàng";
             Load += FormCategoryManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
             ResumeLayout(false);
@@ -161,3 +161,4 @@ namespace MiniSupermarket.WinForms
         }
     }
 }
+
