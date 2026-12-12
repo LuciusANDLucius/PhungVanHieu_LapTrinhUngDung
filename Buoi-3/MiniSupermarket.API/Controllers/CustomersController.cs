@@ -58,6 +58,11 @@ namespace MiniSupermarket.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] Customer customer)
         {
+            if (await _context.Customers.AnyAsync(c => c.PhoneNumber == customer.PhoneNumber))
+            {
+                return Conflict(new { message = "Số điện thoại khách hàng đã tồn tại!" });
+            }
+
             customer.CustomerId = 0; // Để SQL Server tự sinh Identity
             if (string.IsNullOrWhiteSpace(customer.MembershipRank))
             {
@@ -77,6 +82,11 @@ namespace MiniSupermarket.API.Controllers
             if (existing == null)
             {
                 return NotFound(new { message = "Không tìm thấy khách hàng cần cập nhật!" });
+            }
+
+            if (await _context.Customers.AnyAsync(c => c.PhoneNumber == updated.PhoneNumber && c.CustomerId != id))
+            {
+                return Conflict(new { message = "Số điện thoại đã thuộc về khách hàng khác!" });
             }
 
             existing.CustomerName = updated.CustomerName;
@@ -101,6 +111,11 @@ namespace MiniSupermarket.API.Controllers
             if (customer == null)
             {
                 return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });
+            }
+
+            if (await _context.Orders.AnyAsync(o => o.CustomerId == id))
+            {
+                return Conflict(new { message = "Không thể xóa khách hàng đã phát sinh hóa đơn!" });
             }
 
             _context.Customers.Remove(customer);

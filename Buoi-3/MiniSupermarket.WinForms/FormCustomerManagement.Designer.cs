@@ -111,7 +111,7 @@
             lblRank.Name = "lblRank";
             lblRank.Text = "Hạng thẻ:";
             cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng" });
+            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Bạch Kim" });
             cboMembershipRank.Location = new Point(130, 177);
             cboMembershipRank.Name = "cboMembershipRank";
             cboMembershipRank.Size = new Size(230, 23);

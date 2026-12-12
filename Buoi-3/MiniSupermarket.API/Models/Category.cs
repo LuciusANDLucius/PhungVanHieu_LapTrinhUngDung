@@ -20,6 +20,6 @@ namespace MiniSupermarket.API.Models
 
         // Quan hệ 1 - N: Một danh mục có nhiều sản phẩm
         [JsonIgnore] // Tránh lỗi lặp vòng vô tận khi serialize JSON
-        public virtual ICollection<Product>? Products { get; set; }
+        public virtual ICollection<Product> Products { get; set; } = new List<Product>();
     }
 }

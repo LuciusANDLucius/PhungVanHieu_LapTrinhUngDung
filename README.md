@@ -70,19 +70,29 @@ Thay toàn bộ dữ liệu lưu tạm trên RAM (Buổi 1, 2) bằng cơ sở d
 
 ### Nội dung đã làm
 - **Gói NuGet**: `Microsoft.EntityFrameworkCore.SqlServer`, `.Tools`, `.Design` (8.0.11).
-- **Entities** (`Models/`): `Category` (bảng `Categories`), `Product` (bảng `Products`, khóa ngoại `CategoryId` quan hệ 1-N với `Category`), `Customer` (bảng `Customers`: `CustomerId` IDENTITY, `CustomerName` NVARCHAR(100), `PhoneNumber` VARCHAR(15), `Address` NVARCHAR(200) null, `RewardPoints` mặc định 0, `MembershipRank` NVARCHAR(50) mặc định `'Chuẩn'`).
-- **`SupermarketDbContext`** (`Data/`): 3 `DbSet` và Data Seeding theo chủ đề **Tiệm Rau củ quả sạch Mộc Garden**: 6 nhóm hàng (Rau ăn lá, Củ & Rễ, Quả & Cà, Trái cây sạch, Nấm & Đậu, Rau thơm & Gia vị), 18 sản phẩm (mã vạch, giá VNĐ, tồn kho) và 6 khách hàng thân thiết (3 khách đầu giữ đúng đề: Nguyễn Văn A - Vàng - 150 điểm, Trần Thị B - Bạc - 50 điểm, Lê Văn C - Chuẩn - 10 điểm).
-- **Connection String** trong `appsettings.json` và đăng ký `AddDbContext<SupermarketDbContext>(UseSqlServer(...))` trong `Program.cs`.
-- **Migrations** (`Migrations/`): `InitialCreateDatabase` (Categories, Products cùng dữ liệu mẫu) và `AddCustomersTable` (Customers cùng khách hàng mẫu).
-- **`CategoriesController`, `CustomersController`** viết lại bằng EF Core + `async/await` + LINQ (`ToListAsync`, `FindAsync`, `SaveChangesAsync`, `AsNoTracking`). Vẫn giữ phân quyền JWT: Cashier chỉ xem nhóm hàng; Cashier thêm, sửa được khách hàng; chỉ Admin được xóa khách hàng.
-- **WinForms `FormCustomerManagement`**: bổ sung `txtCustomerId` (chỉ đọc), `cboMembershipRank`, nút `btnLoad`; dữ liệu đọc ghi trực tiếp qua API xuống SQL Server.
+- **6 Entities chuẩn 3NF** (`Models/`):
+  - `User` (`Users`): tài khoản nhân viên (`Admin`, `Cashier`, `Warehouse`), `PasswordHash` dạng SHA-256, `IsActive`.
+  - `Category` (`Categories`): nhóm hàng hóa, quan hệ 1-N với `Product`.
+  - `Product` (`Products`): mã vạch, tên, giá `decimal(18,2)`, tồn kho, thuộc tính cảnh báo `IsLowStock` (`StockQuantity <= 20`), khóa ngoại `CategoryId`.
+  - `Customer` (`Customers`): thông tin khách hàng, `PhoneNumber` (`varchar(15)`), địa chỉ hành chính 2 cấp (phường mới TP.HCM, không cấp quận), điểm tích lũy mặc định `0`, hạng thẻ (`Chuẩn`, `Bạc`, `Vàng`, `Bạch Kim`).
+  - `Order` (`Orders`): mã hóa đơn, ngày lập, `CustomerId`, `CashierUsername`, `TotalItems`, `FinalAmount`, `RewardPoints`.
+  - `OrderDetail` (`OrderDetails`): chi tiết mặt hàng theo hóa đơn (`OrderId`, `ProductId`, `Quantity`, `UnitPrice`, `LineTotal`).
+- **`SupermarketDbContext`** (`Data/`):
+  - 6 `DbSet<T>` kèm 5 **Unique Index** (`Users.Username`, `Categories.CategoryName`, `Products.Barcode`, `Customers.PhoneNumber`, `Orders.OrderCode`).
+  - **Data Seeding toàn diện** theo chủ đề **Tiệm Rau củ quả sạch Mộc Garden**: `15 Users`, `15 Categories`, `20 Products` (có 6 mặt hàng tồn kho ≤ 20 để kiểm thử `IsLowStock`), `15 Customers`, `15 Orders`, `26 OrderDetails` (khớp chính xác tổng số lượng, thành tiền và điểm thưởng cho cả 15 hóa đơn).
+- **Connection String** trong `appsettings.json` (có `MultipleActiveResultSets=true;TrustServerCertificate=True`) và đăng ký `AddDbContext<SupermarketDbContext>(UseSqlServer(...))` trong `Program.cs`.
+- **Migrations** (`Migrations/`): `InitialCreateDatabase`, `AddCustomersTable`, và `InitFullDatabaseWithSeedData` (bổ sung đủ 6 bảng, Unique Index và dữ liệu mẫu đầy đủ).
+- **Controllers EF Core (`async/await`, LINQ)**:
+  - `CategoriesController` & `CustomersController`: truy vấn SQL Server bất đồng bộ, giữ phân quyền JWT (Cashier chỉ xem nhóm hàng; Cashier thêm/sửa được khách hàng; chỉ Admin xóa) và trả `409 Conflict` khi trùng khóa duy nhất hoặc xóa bản ghi đang có khóa ngoại liên kết.
+  - `ProductsController`: `GET /api/products`, `GET /api/products/with-category` (Eager Loading `.Include(p => p.Category).AsNoTracking().Select(...)`), `GET /api/products/low-stock`, `GET /api/products/{id}`.
+- **WinForms `FormCustomerManagement`**: bổ sung `txtCustomerId` (chỉ đọc), `cboMembershipRank` (đủ 4 hạng `Chuẩn`, `Bạc`, `Vàng`, `Bạch Kim`), nút `btnLoad`; dữ liệu đọc ghi trực tiếp qua API xuống SQL Server.
 
 ### Cách chạy
-1. Cài SQL Server (hoặc SQL Express) và kiểm tra `ConnectionStrings:DefaultConnection` trong `Buoi-3/MiniSupermarket.API/appsettings.json`.
-   - Windows Authentication (mặc định): `Server=localhost;Database=PhungVanHieuMocGardenDb;Trusted_Connection=True;TrustServerCertificate=True;`
+1. Cài SQL Server (hoặc SQL Express / LocalDB) và kiểm tra `ConnectionStrings:DefaultConnection` trong `Buoi-3/MiniSupermarket.API/appsettings.json`.
+   - Windows Authentication (mặc định): `Server=localhost;Database=PhungVanHieuMocGardenDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;`
    - Dùng tài khoản `sa`: `Server=.;Database=PhungVanHieuMocGardenDb;User Id=sa;Password=123456;MultipleActiveResultSets=true;TrustServerCertificate=True`
    - SQL Express: đổi `Server=.` thành `Server=.\SQLEXPRESS`.
-2. Tạo cơ sở dữ liệu và bảng bằng một trong hai cách:
+2. Tạo cơ sở dữ liệu và nạp đủ 6 bảng cùng dữ liệu mẫu bằng một trong hai cách:
    - Package Manager Console (Visual Studio, Default project = `MiniSupermarket.API`): `Update-Database`
    - Hoặc dòng lệnh:
      ```powershell
@@ -90,7 +100,7 @@ Thay toàn bộ dữ liệu lưu tạm trên RAM (Buổi 1, 2) bằng cơ sở d
      cd Buoi-3
      dotnet ef database update --project MiniSupermarket.API
      ```
-   - Hoặc chạy file script `Buoi-3/Database/MocGardenDb.sql` trong SSMS (đã sinh từ 2 migration).
+   - Hoặc chạy file script `Buoi-3/Database/MocGardenDb.sql` trong SSMS (đã sinh từ đủ 3 migration).
 3. Chạy API và WinForms như Buổi 2 nhưng đổi đường dẫn thành `Buoi-3/...`:
    ```powershell
    dotnet run --project Buoi-3/MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http

@@ -66,6 +66,11 @@ namespace MiniSupermarket.API.Controllers
                 return BadRequest(ModelState);
             }
 
+            if (await _context.Categories.AnyAsync(c => c.CategoryName == newCat.CategoryName))
+            {
+                return Conflict(new { message = "Tên nhóm hàng đã tồn tại!" });
+            }
+
             newCat.CategoryId = 0; // Để SQL Server tự sinh Identity
             _context.Categories.Add(newCat);
             await _context.SaveChangesAsync(); // Lưu thay đổi vào SQL Server
@@ -88,6 +93,11 @@ namespace MiniSupermarket.API.Controllers
                 return NotFound(new { message = "Không tìm thấy nhóm hàng cần sửa!" });
             }
 
+            if (await _context.Categories.AnyAsync(c => c.CategoryName == updateCat.CategoryName && c.CategoryId != id))
+            {
+                return Conflict(new { message = "Tên nhóm hàng đã tồn tại!" });
+            }
+
             cat.CategoryName = updateCat.CategoryName;
             cat.Description = updateCat.Description;
             await _context.SaveChangesAsync();
@@ -103,6 +113,11 @@ namespace MiniSupermarket.API.Controllers
             if (cat == null)
             {
                 return NotFound(new { message = "Không tìm thấy nhóm hàng cần xóa!" });
+            }
+
+            if (await _context.Products.AnyAsync(p => p.CategoryId == id))
+            {
+                return Conflict(new { message = "Không thể xóa nhóm hàng đang có sản phẩm liên kết!" });
             }
 
             _context.Categories.Remove(cat);
