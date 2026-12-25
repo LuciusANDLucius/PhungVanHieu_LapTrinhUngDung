@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520">
+  <rect width="760" height="520" fill="#fcf9ff" stroke="#6c3483" stroke-width="10"/>
+  <rect x="18" y="18" width="724" height="484" fill="none" stroke="#c59ee0" stroke-width="2"/>
+  <circle cx="95" cy="85" r="42" fill="#6c3483"/>
+  <text x="95" y="83" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">GLOBALG.A.P.</text>
+  <text x="95" y="102" font-family="Segoe UI, Arial" font-size="13" font-weight="bold" fill="#ffd166" text-anchor="middle">USDA ORGANIC</text>
+  <text x="420" y="65" font-family="Segoe UI, Arial" font-size="20" font-weight="bold" fill="#4a1d63" text-anchor="middle">INTERNATIONAL ORGANIC &amp; GLOBALG.A.P. CERTIFICATE</text>
+  <text x="420" y="98" font-family="Segoe UI, Arial" font-size="24" font-weight="bold" fill="#6c3483" text-anchor="middle">BIOGRO NEW ZEALAND &amp; GLOBALG.A.P.</text>
+  <text x="380" y="135" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#9b1c31" text-anchor="middle">GGN / Cert No: GGN-4059883192004-USDA</text>
+  <line x1="60" y1="155" x2="700" y2="155" stroke="#dfd0eb" stroke-width="2"/>
+  <text x="70" y="195" font-family="Segoe UI, Arial" font-size="17" fill="#281c33">Certified Producer: <tspan font-weight="bold">Hawke's Bay Organic Orchards Ltd. (New Zealand)</tspan></text>
+  <text x="70" y="232" font-family="Segoe UI, Arial" font-size="17" fill="#281c33">Orchard Code: <tspan font-weight="bold">NZ-HB-ORCHARD-08</tspan>   |   Certified Area: <tspan font-weight="bold">48.00 Hectares</tspan></text>
+  <text x="70" y="269" font-family="Segoe UI, Arial" font-size="17" fill="#281c33">Certified Organic Crops &amp; IFPS PLU Codes:</text>
+  <text x="90" y="298" font-family="Segoe UI, Arial" font-size="16" font-weight="bold" fill="#6c3483">• Organic Envy Apples (PLU 93616), Zespri Gold Kiwifruit (PLU 4030), Shine Muscat (PLU 94022)</text>
+  <text x="70" y="340" font-family="Segoe UI, Arial" font-size="17" fill="#281c33">Cold Chain Requirement: <tspan font-weight="bold">Deep Cold Storage 0°C - 4°C Mandatory</tspan></text>
+  <text x="70" y="376" font-family="Segoe UI, Arial" font-size="17" fill="#281c33">Valid From: <tspan font-weight="bold">10/01/2025</tspan>   —   Valid Until: <tspan font-weight="bold" fill="#6c3483">30/10/2027</tspan></text>
+  <circle cx="590" cy="425" r="50" fill="none" stroke="#1b8a4b" stroke-width="3"/>
+  <text x="590" y="422" font-family="Segoe UI, Arial" font-size="13" font-weight="bold" fill="#1b8a4b" text-anchor="middle">100% ORGANIC</text>
+  <text x="590" y="440" font-family="Segoe UI, Arial" font-size="12" font-weight="bold" fill="#1b8a4b" text-anchor="middle">VERIFIED GGN</text>
+  <text x="70" y="465" font-family="Segoe UI, Arial" font-size="13" fill="#5e4f6b">Verify GGN online at: https://database.globalgap.org/</text>
+</svg>

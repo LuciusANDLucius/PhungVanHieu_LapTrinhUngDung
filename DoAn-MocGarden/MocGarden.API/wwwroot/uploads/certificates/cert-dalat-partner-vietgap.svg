@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520">
+  <rect width="760" height="520" fill="#f7faff" stroke="#1e64b4" stroke-width="10"/>
+  <rect x="18" y="18" width="724" height="484" fill="none" stroke="#90b8e8" stroke-width="2"/>
+  <circle cx="95" cy="85" r="42" fill="#1e64b4"/>
+  <text x="95" y="91" font-family="Segoe UI, Arial" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">VINACONTROL</text>
+  <text x="415" y="65" font-family="Segoe UI, Arial" font-size="20" font-weight="bold" fill="#143d6e" text-anchor="middle">TẬP ĐOÀN GIÁM ĐỊNH &amp; CHỨNG NHẬN VINACONTROL</text>
+  <text x="415" y="98" font-family="Segoe UI, Arial" font-size="25" font-weight="bold" fill="#1e64b4" text-anchor="middle">CHỨNG NHẬN NÔNG TRẠI ĐỐI TÁC ĐẠT VIETGAP</text>
+  <text x="380" y="135" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#b02a2a" text-anchor="middle">Số hiệu: VietGAP-TT-VNC-2026-4092</text>
+  <line x1="60" y1="155" x2="700" y2="155" stroke="#c8dcf2" stroke-width="2"/>
+  <text x="70" y="195" font-family="Segoe UI, Arial" font-size="17" fill="#1b2638">Tổ chức sản xuất: <tspan font-weight="bold">HTX Nông nghiệp Công nghệ cao Đà Lạt Xanh</tspan></text>
+  <text x="70" y="232" font-family="Segoe UI, Arial" font-size="17" fill="#1b2638">Mã số vùng trồng: <tspan font-weight="bold">VN-68-DALAT-DL09</tspan>   |   Diện tích cấp phép: <tspan font-weight="bold">12.00 ha</tspan></text>
+  <text x="70" y="269" font-family="Segoe UI, Arial" font-size="17" fill="#1b2638">Phạm vi nông sản được cấp phép:</text>
+  <text x="90" y="298" font-family="Segoe UI, Arial" font-size="16" font-weight="bold" fill="#1e64b4">• Cà chua bi giống Nhật, Khoai lang mật Đà Lạt, Bơ sáp 034 Đắk Lắk</text>
+  <text x="70" y="340" font-family="Segoe UI, Arial" font-size="17" fill="#1b2638">Đối tác phân phối truy xuất: <tspan font-weight="bold">Tiệm Rau củ quả sạch Mộc Garden</tspan></text>
+  <text x="70" y="376" font-family="Segoe UI, Arial" font-size="17" fill="#1b2638">Ngày cấp: <tspan font-weight="bold">15/03/2025</tspan>   —   Hiệu lực đến: <tspan font-weight="bold" fill="#1e64b4">31/12/2027</tspan></text>
+  <circle cx="585" cy="425" r="52" fill="none" stroke="#c92a2a" stroke-width="3" stroke-dasharray="6,3"/>
+  <text x="585" y="420" font-family="Segoe UI, Arial" font-size="13" font-weight="bold" fill="#c92a2a" text-anchor="middle">CERTIFIED BY</text>
+  <text x="585" y="440" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#c92a2a" text-anchor="middle">VINACONTROL</text>
+  <text x="70" y="465" font-family="Segoe UI, Arial" font-size="13" fill="#52647a">Cổng đối chiếu chính thức: https://www.vinacontrol.com.vn/</text>
+</svg>

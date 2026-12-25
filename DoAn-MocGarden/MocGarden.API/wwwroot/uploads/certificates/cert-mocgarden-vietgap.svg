@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520">
+  <rect width="760" height="520" fill="#f9fbf9" stroke="#168048" stroke-width="10"/>
+  <rect x="18" y="18" width="724" height="484" fill="none" stroke="#85c89e" stroke-width="2"/>
+  <circle cx="95" cy="85" r="42" fill="#168048"/>
+  <text x="95" y="92" font-family="Segoe UI, Arial" font-size="22" font-weight="bold" fill="#fff" text-anchor="middle">VietGAP</text>
+  <text x="410" y="65" font-family="Segoe UI, Arial" font-size="20" font-weight="bold" fill="#134e2e" text-anchor="middle">TRUNG TÂM KIỂM NGHIỆM VÀ CHỨNG NHẬN TQC CGLOBAL</text>
+  <text x="410" y="98" font-family="Segoe UI, Arial" font-size="26" font-weight="bold" fill="#168048" text-anchor="middle">GIẤY CHỨNG NHẬN VIETGAP TRỒNG TRỌT</text>
+  <text x="380" y="135" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#b02a2a" text-anchor="middle">Mã số: VietGAP-TT-TQC-2026-0188</text>
+  <line x1="60" y1="155" x2="700" y2="155" stroke="#cde2d4" stroke-width="2"/>
+  <text x="70" y="195" font-family="Segoe UI, Arial" font-size="17" fill="#1d2d23">Đơn vị được cấp: <tspan font-weight="bold">Trang trại Hữu cơ Mộc Garden - Nông trường Củ Chi</tspan></text>
+  <text x="70" y="232" font-family="Segoe UI, Arial" font-size="17" fill="#1d2d23">Mã số vùng trồng: <tspan font-weight="bold">VN-79-CUCHI-MG01</tspan>   |   Tổng diện tích: <tspan font-weight="bold">4.50 ha</tspan></text>
+  <text x="70" y="269" font-family="Segoe UI, Arial" font-size="17" fill="#1d2d23">Phạm vi sản phẩm chứng nhận:</text>
+  <text x="90" y="298" font-family="Segoe UI, Arial" font-size="16" font-weight="bold" fill="#168048">• Cải xanh hữu cơ Mộc Garden, Xà lách Thủy tinh Mộc Garden, Rau muống, Cải bó xôi</text>
+  <text x="70" y="340" font-family="Segoe UI, Arial" font-size="17" fill="#1d2d23">Tiêu chuẩn đánh giá: <tspan font-weight="bold">TCVN 11892-1:2017 (Thực hành Nông nghiệp tốt VietGAP)</tspan></text>
+  <text x="70" y="376" font-family="Segoe UI, Arial" font-size="17" fill="#1d2d23">Ngày cấp: <tspan font-weight="bold">01/06/2025</tspan>   —   Có hiệu lực đến: <tspan font-weight="bold" fill="#168048">01/06/2028</tspan></text>
+  <circle cx="585" cy="425" r="52" fill="none" stroke="#d62828" stroke-width="3" stroke-dasharray="6,3"/>
+  <text x="585" y="420" font-family="Segoe UI, Arial" font-size="14" font-weight="bold" fill="#d62828" text-anchor="middle">ĐÃ CHỨNG NHẬN</text>
+  <text x="585" y="440" font-family="Segoe UI, Arial" font-size="13" font-weight="bold" fill="#d62828" text-anchor="middle">TQC CGLOBAL</text>
+  <text x="70" y="465" font-family="Segoe UI, Arial" font-size="13" fill="#5b6e62">Tra cứu xác thực độc lập tại: https://tqc.vn/tra-cuu-chung-nhan</text>
+</svg>

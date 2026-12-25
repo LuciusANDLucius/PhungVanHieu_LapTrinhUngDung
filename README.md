@@ -187,3 +187,56 @@ Hoàn thiện tầng truy xuất dữ liệu hiệu năng cao bằng **ADO.NET t
    dotnet run --project Buoi-5/ThucHanhAdoNet_Tiet1/ThucHanhAdoNet_Tiet1.csproj
    dotnet run --project Buoi-5/ThucHanhTransaction_Tiet4/ThucHanhTransaction_Tiet4.csproj
    ```
+
+
+---
+
+## Đồ án Mở rộng Hoàn chỉnh (`DoAn-MocGarden/`): Hệ thống Quản lý Kho hàng Đa tầng FEFO, Kiểm soát 3 Nguồn hàng, Dấu mộc số QC & Truy xuất QR Chống giả
+
+- **Sinh viên thực hiện**: **Phùng Văn Hiếu** — **MSSV**: `2414110192`
+- **Đề tài**: *Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng — Tiệm Rau củ quả sạch Mộc Garden*
+- **CSDL trung tâm**: `PhungVanHieuMocGardenEnterpriseDb` (10 bảng chuẩn 3NF, lưu tập trung qua REST API, không kết nối cục bộ từ WinForms).
+
+### 1. Kiến trúc 3 Mảnh Ghép Đồng Bộ
+1. **Backend API trung tâm (`DoAn-MocGarden/MocGarden.API`)**:
+   - Xử lý toàn bộ kiểm soát pháp lý 3 nguồn hàng, phân quyền 5 vai trò chống gian lận, ký số `HMAC-SHA256` ("Dấu mộc số" QC), điều phối kho đa tầng theo nguyên tắc **FEFO**, quản lý tem Serial chống sao chép và giao dịch POS đa bảng bọc trong **`SqlTransaction` (ACID)**.
+2. **Ứng dụng Nội bộ Đa vai trò (`DoAn-MocGarden/MocGarden.WinForms`)**:
+   - Kiến trúc Single-Form Shell phục vụ nhân sự nội bộ (Trang trại, QC, Thủ kho đa tầng, Thu ngân, Admin), tích hợp thư viện **`QRCoder`** và bộ dựng **Barcode 1D Code-128B chuẩn ISO/IEC 15417** để in tem nhãn màu 3 nguồn gốc + hỗ trợ súng quét mã vạch HID và giả lập cân điện tử tại quầy POS.
+3. **Trang Web Truy xuất Nguồn gốc cho Khách hàng (`Mobile Web` tại `/trace` & `/trace/{code}`)**:
+   - Tích hợp trực tiếp trên Backend (`http://<IP-LAN>:5250/trace/{ma-tem-hoac-lo}`) để người tiêu dùng dùng camera điện thoại thường quét mã QR trên khay rau/bảng kệ: xem hành trình lô hàng đa tầng, chữ ký Dấu mộc số QC, ảnh chụp giấy chứng nhận gốc (VietGAP, Kiểm dịch thực vật), nút **Copy mã chứng nhận** kèm **Link dẫn thẳng tới cổng tra cứu độc lập (TQC, Vinacontrol, Quacert, GlobalG.A.P.)**, và cảnh báo chống làm giả tem / cảnh báo lô thu hồi.
+
+### 2. Kiểm soát Khóa Tự Động 3 Nguồn Hàng Đầu Vào
+
+| Phân loại Nguồn (`SourceType`) | Hồ sơ / Bằng chứng bắt buộc | Quy tắc Khóa Tự Động trên Backend API | Nhận diện Bao bì / Tem nhãn |
+| :--- | :--- | :--- | :--- |
+| **1. Tự trồng chuẩn VietGAP** (`SelfGrown_VietGAP`) | Chứng nhận VietGAP Mộc Garden + Nhật ký canh tác (`PlotCode`, giống, phân/thuốc, ngày phun) + Lệnh thu hoạch | **Khóa thu hoạch** nếu `Ngày cắt < Ngày phun gần nhất + Số ngày cách ly` (demo sẵn trên `LUONG-C05-CACHLY`) hoặc giấy phép VietGAP hết hạn | Khung tem **Xanh Lá Mộc** (`#168048`) + Huy hiệu `VIETGAP` |
+| **2. Thu mua nội địa truy xuất** (`Domestic_Partner`) | Số Hợp đồng NCC + Bản chụp chứng nhận VietGAP đối tác + Mã số vùng trồng | **Khóa nhập kho** nếu giấy chứng nhận hết hạn (`VietGAP-QC-EXPIRED-2024-99`), bị đình chỉ (`Suspended`), hoặc sản phẩm nằm ngoài phạm vi cấp phép trên giấy | Khung tem **Xanh Dương Truy Xuất** (`#1E64B4`) + Huy hiệu `VIETGAP` |
+| **3. Nhập khẩu chính ngạch** (`Imported_Official`) | Quốc gia xuất xứ + Chứng nhận `GlobalG.A.P.` / `USDA Organic` + Tờ khai hải quan + Giấy kiểm dịch thực vật | **Khóa nhập kho** nếu thiếu số Giấy kiểm dịch thực vật (`PhytosanitaryNo`) hoặc xếp sai vùng nhiệt độ (bắt buộc vào **Kho lạnh sâu 0–4°C**, không được vào Kho mát thường) | Khung tem **Tím Vàng Kim** (`#6C3483`) + Mã **PLU** (đầu số `9` = Organic, VD `93616`) |
+
+### 3. Tách Bạch 5 Vai Trò & Quy trình "Dấu Mộc Số" QC Chống Gian Lận
+
+Tất cả tài khoản mẫu trong `DoAn-MocGarden` dùng mật khẩu kiểm thử **`123456`**:
+
+| Vai trò (`Role`) | Tài khoản mẫu | Phạm vi nghiệp vụ & Chốt chặn chống gian lận |
+| :--- | :--- | :--- |
+| **`FarmStaff`** | `farm01`, `farm02` | Ghi nhật ký canh tác tại luống và tạo lệnh thu hoạch nháp (`Pending_QC`). Không có quyền tự duyệt hay in tem. |
+| **`QC`** *(Người giữ dấu mộc)* | `qc01`, `qc02` | Đối chiếu **4 tiêu chí thực tế** (hạn dùng, phạm vi sản phẩm, diện tích vùng trồng, tổ chức cấp TQC/Vinacontrol/Quacert/GlobalG.A.P.) và bấm **Đóng Dấu mộc số (`Approved`)** sinh mã `DigitalStampHash` (`MGSIG-...`). **Chỉ duy nhất `QC` được ký (chặn cả `Admin` ký thay)**. |
+| **`Warehouse`** | `warehouse01`, `warehouse02` | Lập phiếu nhập đối tác/nhập khẩu vào **Tầng 2** (Kho mát 5–12°C / Kho lạnh sâu 0–4°C), xuất hàng xuống **Tầng 1 theo nguyên tắc FEFO** (hết hạn trước xuất trước), sinh/in **Tem QR + Barcode 1D** (chỉ mở khi lô đã có Dấu mộc số QC), và xuất hủy hao hụt / thu hồi (`StockDisposal`). |
+| **`Cashier`** | `cashier01`, `cashier02` | Bán hàng kép tại Quầy POS Tầng 1: quét từng tem Serial cho hàng đóng gói sẵn (`PrePacked`, 1 tem = 1 khay) hoặc quét mã lô/PLU kết hợp **Cân điện tử (`kg`, `decimal(18,3)`)** cho hàng bán cân (`BulkByWeight`). Không được sửa lô hay hạn dùng. |
+| **`Admin`** | `admin` | Quản trị hồ sơ chứng nhận (upload ảnh chứng từ gốc `.jpg`/`.png`/`.svg`), danh mục sản phẩm PLU, nhân sự 5 vai trò và xem Dashboard báo cáo đa tầng (chế độ giám sát chỉ đọc trên các khâu vận hành). |
+
+### 4. Cách Chạy & Kịch Bản Bảo Vệ Đồ Án (`DoAn-MocGarden/`)
+
+1. **Khởi tạo CSDL** `PhungVanHieuMocGardenEnterpriseDb`:
+   - Khi khởi chạy `MocGarden.API`, hệ thống sẽ **tự động tạo CSDL và nạp sẵn toàn bộ dữ liệu mẫu + 4 bản chụp chứng nhận gốc** nếu SQL Server đang chạy; hoặc bạn có thể chạy trực tiếp file script [DoAn-MocGarden/Database/MocGardenEnterpriseDb.sql](file:///c:/Users/nothi/OneDrive/Desktop/datvemaybay/PhungVanHieu_LapTrinhUngDung/DoAn-MocGarden/Database/MocGardenEnterpriseDb.sql) trên SSMS.
+2. **Chạy Backend API + Cổng Mobile Web QR (cổng `5250`)**:
+   ```powershell
+   dotnet run --project DoAn-MocGarden/MocGarden.API/MocGarden.API.csproj --launch-profile http
+   ```
+   - Swagger UI: `http://localhost:5250/swagger`
+   - **Cổng Mobile Web Truy xuất QR**: `http://localhost:5250/trace` (hoặc quét bằng điện thoại cùng mạng Wi-Fi qua `http://<IP-LAN-May-Tinh>:5250/trace/MG-VG01-0003`).
+3. **Chạy Ứng dụng WinForms Đa vai trò**:
+   ```powershell
+   dotnet run --project DoAn-MocGarden/MocGarden.WinForms/MocGarden.WinForms.csproj
+   ```
+   - Trên màn hình Đăng nhập đã tích hợp sẵn **5 nút chọn nhanh vai trò** (`farm01`, `qc01`, `warehouse01`, `cashier01`, `admin`) để chuyển vai diễn tập trọn vẹn luồng khép kín trong 1 phút.

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Garden — Cổng Truy Xuất Nguồn Gốc & Xác Thực Dấu Mộc Số</title>
+  <style>
+    :root {
+      --brand: #168048;
+      --brand-light: #eaf8f0;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #1b2721;
+      --muted: #5c6d63;
+      --border: #dde6e0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    .hero {
+      background: linear-gradient(135deg, var(--brand), #0d4a29);
+      color: #fff; padding: 22px 18px 28px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.3px; }
+    .std-pill { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.45); padding: 4px 11px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; }
+    .search-bar { display: flex; gap: 8px; margin-top: 10px; }
+    .search-bar input {
+      flex: 1; padding: 11px 14px; border-radius: 12px; border: none; font-size: 0.95rem; outline: none;
+    }
+    .search-bar button {
+      background: #ffb703; color: #1b2721; border: none; padding: 0 16px; border-radius: 12px; font-weight: 700; cursor: pointer;
+    }
+    .container { max-width: 560px; margin: -14px auto 0; padding: 0 14px; }
+    .card {
+      background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid var(--border);
+    }
+    .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      background: #eef3f0; border: 1px solid #cddbd2; border-radius: 99px; padding: 5px 11px;
+      font-size: 0.78rem; cursor: pointer; color: #1f3b2c; font-weight: 600;
+    }
+    .chip:hover { background: #d9ece0; }
+    .banner { border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; font-weight: 600; line-height: 1.45; }
+    .banner-ok { background: #e6f9ed; border: 2px solid #199d57; color: #0e5830; }
+    .banner-warn { background: #fff6e0; border: 2px solid #e69500; color: #7a4b00; }
+    .banner-danger { background: #ffe8e8; border: 2px solid #d92626; color: #8c0b0b; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
+    .prod-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 10px; }
+    .tag { padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; }
+    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .kv { background: #f8faf9; padding: 9px 11px; border-radius: 10px; border: 1px solid #edf2ef; }
+    .kv-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kv-val { font-size: 0.93rem; font-weight: 700; margin-top: 3px; word-break: break-word; }
+    .section-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; color: #164b2e; }
+    .stamp-box {
+      background: linear-gradient(135deg, #f3fbf6, #e5f6ec); border: 1.5px dashed #168048;
+      border-radius: 12px; padding: 12px; margin-top: 6px;
+    }
+    .hash-code {
+      font-family: Consolas, monospace; background: #132a1e; color: #7ef2a9;
+      padding: 8px 10px; border-radius: 8px; font-size: 0.82rem; word-break: break-all; margin: 8px 0;
+    }
+    .check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.82rem; margin-top: 8px; color: #145c33; font-weight: 600; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn {
+      flex: 1; min-width: 140px; text-align: center; text-decoration: none; padding: 10px 12px;
+      border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: none;
+    }
+    .btn-copy { background: #eef3f0; color: #163d28; border: 1px solid #bfd1c6; }
+    .btn-portal { background: #168048; color: #fff; }
+    .cert-img {
+      width: 100%; border-radius: 10px; border: 1px solid #ccd9d1; margin-top: 12px;
+      background: #fff; cursor: zoom-in;
+    }
+    .timeline { border-left: 2.5px solid #168048; margin-left: 8px; padding-left: 14px; }
+    .tl-item { position: relative; margin-bottom: 14px; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px;
+      background: #168048; border-radius: 50%; border: 2px solid #fff;
+    }
+    .tl-time { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .tl-note { font-size: 0.88rem; font-weight: 600; margin-top: 2px; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #182c21; color: #fff; padding: 10px 18px; border-radius: 99px;
+      font-size: 0.86rem; display: none; z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero" id="heroHeader">
+    <div class="hero-top">
+      <div class="logo">🌿 MỘC GARDEN TRACE</div>
+      <div class="std-pill" id="topLegalBadge">XÁC THỰC SỐ QR</div>
+    </div>
+    <div style="font-size:0.88rem; opacity:0.92;">Hệ thống Truy xuất Nguồn gốc Đa tầng & Dấu mộc số QC độc lập</div>
+    <div class="search-bar">
+      <input type="text" id="txtCode" placeholder="Nhập mã Tem QR (VD: MG-VG01-0003) hoặc Mã Lô..." />
+      <button onclick="lookupFromInput()">Tra cứu</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">CHỌN NHANH MÃ QR MẪU ĐỂ KIỂM CHỨNG:</div>
+      <div class="samples">
+        <span class="chip" onclick="loadTrace('MG-VG01-0003')">🥬 MG-VG01-0003 (Tem Khay VietGAP Kệ T1)</span>
+        <span class="chip" onclick="loadTrace('MG-VG01-0001')">⚠️ MG-VG01-0001 (Tem Đã Bán - Chống sao chép)</span>
+        <span class="chip" onclick="loadTrace('LOT-NK-202612-01')">🍎 LOT-NK-202612-01 (Táo Organic PLU 93616)</span>
+        <span class="chip" onclick="loadTrace('LOT-ND-OLD-EXPIRED')">🚨 LOT-ND-OLD-EXPIRED (Lô Quá Hạn/Thu Hồi)</span>
+      </div>
+    </div>
+
+    <div id="resultArea"></div>
+  </div>
+
+  <div class="toast" id="toastMsg">Đã sao chép mã chứng nhận!</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast('Đã copy mã: ' + txt));
+    }
+
+    function lookupFromInput() {
+      const code = document.getElementById('txtCode').value.trim();
+      if (code) loadTrace(code);
+    }
+
+    async function loadTrace(code) {
+      document.getElementById('txtCode').value = code;
+      const area = document.getElementById('resultArea');
+      area.innerHTML = '<div class="card">Đang xác thực chữ ký số QC & hồ sơ lô hàng...</div>';
+
+      try {
+        const res = await fetch('/api/trace/' + encodeURIComponent(code));
+        const data = await res.json();
+
+        if (!res.ok || !data.found) {
+          area.innerHTML = `<div class="banner banner-danger">❌ ${data.message || 'Không tìm thấy mã truy xuất!'}</div>`;
+          return;
+        }
+
+        const vis = data.visualIdentity;
+        document.getElementById('heroHeader').style.background = `linear-gradient(135deg, ${vis.packagingHex}, #102a1d)`;
+        document.getElementById('topLegalBadge').textContent = vis.legalBadge;
+
+        let bannerClass = 'banner-ok';
+        let icon = '✅';
+        if (data.verificationBadge === 'DANGER_EXPIRED_OR_RECALLED') { bannerClass = 'banner-danger'; icon = '🚨'; }
+        else if (data.verificationBadge.startsWith('WARNING')) { bannerClass = 'banner-warn'; icon = '⚠️'; }
+
+        let pluHtml = vis.pluCode ? `
+          <div style="margin-top:10px; background:#f6f0ff; border:1px solid #d5b8ff; padding:10px; border-radius:10px; font-size:0.84rem; color:#4a1d75;">
+            <strong>🏷️ Nhãn PLU Quốc tế: ${vis.pluCode}</strong><br/>${vis.pluMeaning}
+          </div>` : '';
+
+        let farmOrImportHtml = '';
+        if (data.farmingDiary) {
+          const f = data.farmingDiary;
+          farmOrImportHtml = `
+            <div class="card">
+              <div class="section-title">🌱 Nhật Ký Canh Tác Tại Trang Trại Mộc Garden</div>
+              <div class="kv-grid">
+                <div class="kv"><div class="kv-label">Luống / Nhà màng</div><div class="kv-val">${f.plotCode}</div></div>
+                <div class="kv"><div class="kv-label">Giống cây trồng</div><div class="kv-val">${f.seedVariety}</div></div>
+                <div class="kv"><div class="kv-label">Phân bón / Vi sinh</div><div class="kv-val">${f.lastInputUsed}</div></div>
+                <div class="kv"><div class="kv-label">Cách ly an toàn</div><div class="kv-val">${f.isolationDays} ngày (Đạt từ ${f.safeHarvestDate})</div></div>
+              </div>
+              <div style="margin-top:8px; font-size:0.83rem; color:var(--muted);">Kỹ thuật viên ghi sổ: <strong>${f.recordedByUsername}</strong> — ${f.careNotes || ''}</div>
+            </div>`;
+        } else if (data.batchInfo.originCountry) {
+          const b = data.batchInfo;
+          farmOrImportHtml = `
+            <div class="card">
+              <div class="section-title">✈️ Hồ Sơ Nhập Khẩu Chính Ngạch & Kiểm Dịch</div>
+              <div class="kv-grid">
+                <div class="kv"><div class="kv-label">Quốc gia xuất xứ</div><div class="kv-val">${b.originCountry}</div></div>
+                <div class="kv"><div class="kv-label">Tờ khai Hải quan</div><div class="kv-val">${b.customsDeclarationNo || '---'}</div></div>
+                <div class="kv" style="grid-column: span 2;"><div class="kv-label">Giấy Kiểm dịch Thực vật (Phytosanitary)</div><div class="kv-val">${b.phytosanitaryNo || '---'}</div></div>
+              </div>
+              ${b.phytosanitaryImageUrl ? `<img class="cert-img" src="${b.phytosanitaryImageUrl}" alt="Giấy kiểm dịch thực vật" onclick="window.open('${b.phytosanitaryImageUrl}','_blank')" />` : ''}
+            </div>`;
+        } else {
+          const b = data.batchInfo;
+          farmOrImportHtml = `
+            <div class="card">
+              <div class="section-title">🚜 Hồ Sơ Nông Trại Đối Tác Nội Địa Truy Xuất</div>
+              <div class="kv-grid">
+                <div class="kv"><div class="kv-label">Hợp đồng thu mua</div><div class="kv-val">${b.contractNo || '---'}</div></div>
+                <div class="kv"><div class="kv-label">Mã số vùng trồng</div><div class="kv-val">${b.growingAreaCode || '---'}</div></div>
+              </div>
+            </div>`;
+        }
+
+        const qc = data.qcDigitalStamp;
+        const cert = data.certificate;
+        const timelineHtml = (data.journeyTimeline || []).map(m => `
+          <div class="tl-item">
+            <div class="tl-time">${m.timestamp} • Thực hiện bởi: ${m.performedByUsername}</div>
+            <div class="tl-note">${m.note} (${m.quantity} ${data.product.unitName})</div>
+          </div>`).join('');
+
+        area.innerHTML = `
+          <div class="banner ${bannerClass}">${icon} ${data.verificationMessage}</div>
+
+          <div class="card">
+            <div class="prod-title">${data.product.productName}</div>
+            <div class="badge-row">
+              <span class="tag" style="background:${vis.packagingHex}; color:#fff;">${vis.packagingColorName}</span>
+              <span class="tag" style="background:#e8f4ec; color:#135e35;">Chuẩn: ${vis.legalBadge}</span>
+              <span class="tag" style="background:#eef2f7; color:#2b4360;">${data.product.saleMode === 'BulkByWeight' ? '⚖️ Hàng bán cân (Kg)' : '📦 Đóng gói sẵn (' + data.product.unitName + ')'}</span>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted);">${vis.sourceLabel}</div>
+            ${pluHtml}
+            <div class="kv-grid">
+              <div class="kv"><div class="kv-label">Mã Lô Hàng</div><div class="kv-val">${data.batchInfo.batchCode}</div></div>
+              <div class="kv"><div class="kv-label">Giá niêm yết</div><div class="kv-val">${Number(data.product.price).toLocaleString('vi-VN')} đ / ${data.product.unitName}</div></div>
+              <div class="kv"><div class="kv-label">Ngày thu hoạch/nhập</div><div class="kv-val">${data.batchInfo.harvestOrImportDate}</div></div>
+              <div class="kv"><div class="kv-label">Hạn sử dụng</div><div class="kv-val">${data.batchInfo.expiryDate}</div></div>
+              <div class="kv" style="grid-column: span 2;"><div class="kv-label">Chế độ Bảo quản Đa tầng</div><div class="kv-val">${data.batchInfo.storageZoneDisplay} ➔ Quầy Kệ Tầng 1 (FEFO)</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">🛡️ Chữ Ký "Dấu Mộc Số" Bộ Phận QC Độc Lập</div>
+            <div class="stamp-box">
+              <div style="font-size:0.85rem;">Người giữ dấu mộc phê duyệt: <strong>${qc.approvedByFullName || 'Chưa duyệt'}</strong></div>
+              <div style="font-size:0.8rem; color:var(--muted);">Thời gian ký số: ${qc.approvedAt || '---'}</div>
+              <div class="hash-code">${qc.digitalStampHash || 'CHƯA CÓ CHỮ KÝ SỐ'}</div>
+              <div class="check-list">
+                <div>✓ Hạn dùng chứng nhận</div>
+                <div>✓ Phạm vi sản phẩm cấp phép</div>
+                <div>✓ Diện tích & Mã vùng trồng</div>
+                <div>✓ Tổ chức cấp (${cert ? cert.certOrganization : ''})</div>
+              </div>
+              <div style="font-size:0.82rem; margin-top:8px; color:#2b4235;"><em>Nhận xét QC: "${qc.qcReviewNotes || ''}"</em></div>
+            </div>
+          </div>
+
+          ${farmOrImportHtml}
+
+          ${cert ? `
+          <div class="card">
+            <div class="section-title">📜 Bằng Chứng Pháp Lý & Kiểm Tra Chéo Độc Lập</div>
+            <div class="kv-grid">
+              <div class="kv"><div class="kv-label">Mã số Chứng nhận</div><div class="kv-val">${cert.certificateNo}</div></div>
+              <div class="kv"><div class="kv-label">Tổ chức Cấp phép</div><div class="kv-val">${cert.certOrganization}</div></div>
+              <div class="kv"><div class="kv-label">Đơn vị được cấp</div><div class="kv-val">${cert.holderName}</div></div>
+              <div class="kv"><div class="kv-label">Hiệu lực & Vùng trồng</div><div class="kv-val">Đến ${cert.expiryDate} (${cert.areaHectares} ha)</div></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-copy" onclick="copyText('${cert.certificateNo}')">📋 Copy Mã Chứng Nhận</button>
+              <a class="btn btn-portal" href="${cert.verifyPortalUrl}" target="_blank" rel="noopener">🔗 Đối chiếu Cổng ${cert.certOrganization}</a>
+            </div>
+            ${cert.certificateImageUrl ? `<img class="cert-img" src="${cert.certificateImageUrl}" alt="Bản chụp giấy chứng nhận gốc" onclick="window.open('${cert.certificateImageUrl}','_blank')" />` : ''}
+          </div>` : ''}
+
+          <div class="card">
+            <div class="section-title">🚚 Hành Trình Lô Hàng Đa Tầng (Trang Trại ➔ Tầng 2 ➔ Tầng 1)</div>
+            <div class="timeline">${timelineHtml}</div>
+          </div>
+        `;
+      } catch (err) {
+        area.innerHTML = `<div class="banner banner-danger">Lỗi kết nối máy chủ truy xuất: ${err.message}</div>`;
+      }
+    }
+
+    (function init() {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const urlParams = new URLSearchParams(window.location.search);
+      const codeFromPath = parts.length >= 2 && parts[0].toLowerCase() === 'trace' ? decodeURIComponent(parts[1]) : null;
+      const initialCode = codeFromPath || urlParams.get('code') || 'MG-VG01-0003';
+      loadTrace(initialCode);
+    })();
+  </script>
+</body>
+</html>

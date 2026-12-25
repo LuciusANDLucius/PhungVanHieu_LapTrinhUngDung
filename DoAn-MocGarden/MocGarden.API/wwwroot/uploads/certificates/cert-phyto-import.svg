@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440">
+  <rect width="760" height="440" fill="#fffdf7" stroke="#8d6e3f" stroke-width="8"/>
+  <text x="380" y="55" font-family="Segoe UI, Arial" font-size="22" font-weight="bold" fill="#4e3817" text-anchor="middle">PHYTOSANITARY CERTIFICATE / GIẤY KIỂM DỊCH THỰC VẬT NHẬP KHẨU</text>
+  <text x="380" y="88" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#a82020" text-anchor="middle">No: PHYTO-NZ-2026-77812  |  Customs Decl: TK-105889234110/NK</text>
+  <line x1="50" y1="108" x2="710" y2="108" stroke="#dfd2bc" stroke-width="2"/>
+  <text x="65" y="148" font-family="Segoe UI, Arial" font-size="16" fill="#2c2212">Plant Protection Organization of: <tspan font-weight="bold">New Zealand Ministry for Primary Industries (MPI) ➔ Việt Nam</tspan></text>
+  <text x="65" y="184" font-family="Segoe UI, Arial" font-size="16" fill="#2c2212">Importer / Đơn vị nhập khẩu: <tspan font-weight="bold">Hệ thống Rau củ quả sạch Mộc Garden (TP. Hồ Chí Minh)</tspan></text>
+  <text x="65" y="220" font-family="Segoe UI, Arial" font-size="16" fill="#2c2212">Declared Commodity: <tspan font-weight="bold">Fresh Organic Envy Apples (Malus domestica) — PLU 93616</tspan></text>
+  <text x="65" y="256" font-family="Segoe UI, Arial" font-size="16" fill="#2c2212">Quarantine Inspection Result: <tspan font-weight="bold" fill="#187a42">ĐẠT KIỂM DỊCH THỰC VẬT &amp; AN TOÀN THỰC PHẨM NHẬP KHẨU</tspan></text>
+  <text x="65" y="292" font-family="Segoe UI, Arial" font-size="16" fill="#2c2212">Required Cold Chain: <tspan font-weight="bold">0°C to +4°C Continuous Reefer Container</tspan></text>
+  <rect x="490" y="320" width="200" height="75" fill="none" stroke="#187a42" stroke-width="3" rx="8"/>
+  <text x="590" y="352" font-family="Segoe UI, Arial" font-size="15" font-weight="bold" fill="#187a42" text-anchor="middle">QUARANTINE CLEARED</text>
+  <text x="590" y="376" font-family="Segoe UI, Arial" font-size="13" fill="#187a42" text-anchor="middle">CỤC BẢO VỆ THỰC VẬT</text>
+</svg>

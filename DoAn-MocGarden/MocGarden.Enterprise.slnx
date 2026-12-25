@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MocGarden.API/MocGarden.API.csproj" />
+  <Project Path="MocGarden.WinForms/MocGarden.WinForms.csproj" />
+</Solution>
