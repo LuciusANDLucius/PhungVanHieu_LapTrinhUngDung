@@ -1,6 +1,6 @@
--- =============================================================================
+﻿-- =============================================================================
 -- Ho ten sinh vien: Phung Van Hieu
--- Ma sinh vien: [Dien MSSV]
+-- Ma sinh vien: 2414110192
 -- Ngay tao: 26/12/2026
 -- Chu de: Tiem Rau cu qua sach Moc Garden (CSDL: PhungVanHieuMocGardenDb)
 -- Mo ta: Script T-SQL tao Stored Procedures cho Buoi 5 (Tiet 3 & Bai tap mo rong)

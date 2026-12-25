@@ -1,6 +1,6 @@
-/*
+﻿/*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: [Dien MSSV]
+ * Ma sinh vien: 2414110192
  * Ngay tao: 26/12/2026
  * Mo ta: API Thanh toan POS da bang duoc bao ve boi SqlTransaction (ACID)
  *        va Bai tap mo rong: Huy don hang & Hoan tra ton kho
@@ -33,12 +33,12 @@ namespace MiniSupermarket.API.Controllers
             // 1. Kiem tra tinh hop le cua gio hang
             if (request.Items == null || request.Items.Count == 0)
             {
-                return BadRequest(new { message = "Giỏ hàng rỗng, không thể tiến hành thanh toán!" });
+                return BadRequest(new { message = "Giá» hÃ ng rá»—ng, khÃ´ng thá»ƒ tiáº¿n hÃ nh thanh toÃ¡n!" });
             }
 
             if (string.IsNullOrWhiteSpace(request.CashierUsername))
             {
-                return BadRequest(new { message = "Thiếu thông tin tài khoản thu ngân lập hóa đơn!" });
+                return BadRequest(new { message = "Thiáº¿u thÃ´ng tin tÃ i khoáº£n thu ngÃ¢n láº­p hÃ³a Ä‘Æ¡n!" });
             }
 
             string connectionString = _configuration.GetConnectionString("DefaultConnection")!;
@@ -112,7 +112,7 @@ namespace MiniSupermarket.API.Controllers
                     {
                         if (item.Quantity <= 0)
                         {
-                            throw new InvalidOperationException($"Số lượng mua của sản phẩm ID {item.ProductId} phải lớn hơn 0!");
+                            throw new InvalidOperationException($"Sá»‘ lÆ°á»£ng mua cá»§a sáº£n pháº©m ID {item.ProductId} pháº£i lá»›n hÆ¡n 0!");
                         }
 
                         // 3.1. Kiem tra so luong ton kho thuc te truoc khi tru
@@ -128,7 +128,7 @@ namespace MiniSupermarket.API.Controllers
                             {
                                 if (!reader.Read())
                                 {
-                                    throw new InvalidOperationException($"Không tìm thấy sản phẩm có ID: {item.ProductId}");
+                                    throw new InvalidOperationException($"KhÃ´ng tÃ¬m tháº¥y sáº£n pháº©m cÃ³ ID: {item.ProductId}");
                                 }
                                 currentStock = Convert.ToInt32(reader["StockQuantity"]);
                                 productName = reader["ProductName"].ToString() ?? string.Empty;
@@ -139,8 +139,8 @@ namespace MiniSupermarket.API.Controllers
                         if (currentStock < item.Quantity)
                         {
                             throw new InvalidOperationException(
-                                $"Sản phẩm '{productName}' (ID: {item.ProductId}) không đủ tồn kho! " +
-                                $"(Tồn kho thực tế: {currentStock}, Số lượng yêu cầu mua: {item.Quantity})");
+                                $"Sáº£n pháº©m '{productName}' (ID: {item.ProductId}) khÃ´ng Ä‘á»§ tá»“n kho! " +
+                                $"(Tá»“n kho thá»±c táº¿: {currentStock}, Sá»‘ lÆ°á»£ng yÃªu cáº§u mua: {item.Quantity})");
                         }
 
                         // 3.3. Them dong chi tiet vao bang OrderDetails
@@ -198,7 +198,7 @@ namespace MiniSupermarket.API.Controllers
                     return Ok(new
                     {
                         success = true,
-                        message = "Thanh toán hóa đơn POS thành công!",
+                        message = "Thanh toÃ¡n hÃ³a Ä‘Æ¡n POS thÃ nh cÃ´ng!",
                         orderId = orderId,
                         orderCode = orderCode,
                         totalItems = totalItems,
@@ -220,14 +220,14 @@ namespace MiniSupermarket.API.Controllers
                         return StatusCode(500, new
                         {
                             success = false,
-                            message = "Lỗi nghiêm trọng khi thực thi Rollback: " + rollbackEx.Message
+                            message = "Lá»—i nghiÃªm trá»ng khi thá»±c thi Rollback: " + rollbackEx.Message
                         });
                     }
 
                     return BadRequest(new
                     {
                         success = false,
-                        message = "Giao dịch thanh toán bị hủy và đã được Rollback an toàn!",
+                        message = "Giao dá»‹ch thanh toÃ¡n bá»‹ há»§y vÃ  Ä‘Ã£ Ä‘Æ°á»£c Rollback an toÃ n!",
                         errorDetail = ex.Message
                     });
                 }
@@ -263,7 +263,7 @@ namespace MiniSupermarket.API.Controllers
                         {
                             if (!reader.Read())
                             {
-                                throw new InvalidOperationException($"Không tìm thấy hóa đơn ID = {orderId} để hủy!");
+                                throw new InvalidOperationException($"KhÃ´ng tÃ¬m tháº¥y hÃ³a Ä‘Æ¡n ID = {orderId} Ä‘á»ƒ há»§y!");
                             }
                             customerId = Convert.ToInt32(reader["CustomerId"]);
                             pointsToDeduct = Convert.ToInt32(reader["RewardPoints"]);
@@ -350,7 +350,7 @@ namespace MiniSupermarket.API.Controllers
                         orderId,
                         orderCode,
                         restoredItemLines = itemsToRestore.Count,
-                        message = $"Đã hủy thành công hóa đơn #{orderId} ({orderCode}) và hoàn trả toàn bộ tồn kho vào CSDL!"
+                        message = $"ÄÃ£ há»§y thÃ nh cÃ´ng hÃ³a Ä‘Æ¡n #{orderId} ({orderCode}) vÃ  hoÃ n tráº£ toÃ n bá»™ tá»“n kho vÃ o CSDL!"
                     });
                 }
                 catch (Exception ex)
@@ -364,7 +364,7 @@ namespace MiniSupermarket.API.Controllers
                     return BadRequest(new
                     {
                         success = false,
-                        message = "Hủy hóa đơn thất bại, giao dịch đã được Rollback!",
+                        message = "Há»§y hÃ³a Ä‘Æ¡n tháº¥t báº¡i, giao dá»‹ch Ä‘Ã£ Ä‘Æ°á»£c Rollback!",
                         errorDetail = ex.Message
                     });
                 }
@@ -384,7 +384,7 @@ namespace MiniSupermarket.API.Controllers
             {
                 const string sql = @"
                     SELECT TOP 25 o.OrderId, o.OrderCode, o.CreatedDate, o.CashierUsername,
-                           o.CustomerId, ISNULL(c.CustomerName, N'Khách lẻ') AS CustomerName,
+                           o.CustomerId, ISNULL(c.CustomerName, N'KhÃ¡ch láº»') AS CustomerName,
                            o.TotalItems, o.FinalAmount, o.RewardPoints
                     FROM Orders o
                     LEFT JOIN Customers c ON o.CustomerId = c.CustomerId
@@ -416,7 +416,7 @@ namespace MiniSupermarket.API.Controllers
                     }
                     catch (SqlException ex)
                     {
-                        return StatusCode(500, new { message = "Lỗi đọc danh sách hóa đơn: " + ex.Message });
+                        return StatusCode(500, new { message = "Lá»—i Ä‘á»c danh sÃ¡ch hÃ³a Ä‘Æ¡n: " + ex.Message });
                     }
                 }
             }
