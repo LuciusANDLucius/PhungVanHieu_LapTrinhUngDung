@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MiniSupermarket.API/MiniSupermarket.API.csproj" />
+  <Project Path="MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj" />
+  <Project Path="ThucHanhAdoNet_Tiet1/ThucHanhAdoNet_Tiet1.csproj" />
+  <Project Path="ThucHanhTransaction_Tiet4/ThucHanhTransaction_Tiet4.csproj" />
+</Solution>

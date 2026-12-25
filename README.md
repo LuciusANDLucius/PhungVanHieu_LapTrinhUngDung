@@ -1,13 +1,13 @@
-﻿# PhungVanHieu_LapTrinhUngDung — Quản lý Kho hàng và Bán hàng đa tầng: Tiệm Rau củ quả sạch Mộc Garden
+﻿# PhungVanHieu_LapTrinhUngDung — Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng: Tiệm Rau củ quả sạch Mộc Garden
 
-Đồ án môn học **Lập trình ứng dụng** — Hệ thống quản lý siêu thị mini gồm Backend Web API (`MiniSupermarket.API`) và Client Windows Forms (`MiniSupermarket.WinForms`).
+Đồ án môn học **Lập trình ứng dụng** — Hệ thống quản lý kho hàng và bán hàng đa tầng cho **Tiệm Rau củ quả sạch Mộc Garden**, gồm Backend Web API (`MiniSupermarket.API`) và Client Windows Forms (`MiniSupermarket.WinForms`) kết nối CSDL SQL Server `PhungVanHieuMocGardenDb`.
 
-## Cấu trúc Solution
+## Cấu trúc Repository theo từng buổi thực hành
 
-- `Buoi-2/`: Toàn bộ mã nguồn Buổi 2 (JWT, phân quyền, validation).
-- `Buoi-2/MiniSupermarket.slnx`: Solution tổng hợp.
-- `Buoi-2/MiniSupermarket.API`: ASP.NET Core Web API (.NET 8.0) bảo mật bằng JWT Bearer Authentication & Role-based Authorization.
-- `Buoi-2/MiniSupermarket.WinForms`: Ứng dụng Windows Forms (.NET 8.0) kết nối REST API với `HttpClient` đính kèm Bearer Token.
+- `Buoi-2/`: Mã nguồn Buổi 2 (Xác thực JWT Bearer, phân quyền Role-based, kiểm tra dữ liệu Data Annotations).
+- `Buoi-3/`: Mã nguồn Buổi 3 (Tích hợp SQL Server & EF Core Code-First, đủ 6 bảng 3NF, Data Seeding ≥ 15 dòng/bảng chủ đề Mộc Garden).
+- `Buoi-4/`: Mã nguồn Buổi 4 (Kiến trúc giao diện Single-Form Shell `FormMainShell`, nhúng động 6 Form con, phân quyền RBAC 3 vai trò `Admin` / `Cashier` / `Warehouse` & bảo vệ hai lớp Defense-in-Depth).
+- `Buoi-5/`: Mã nguồn Buổi 5 hoàn chỉnh nhất (ADO.NET nâng cao Connected/Disconnected Mode, bộ 3 Stored Procedures báo cáo doanh thu & Top sản phẩm, giao dịch POS thanh toán & hủy đơn hoàn kho chuẩn ACID với `SqlTransaction`, kèm 2 project Console thực hành Tiết 1 & Tiết 4).
 
 ## Các chức năng đã hoàn thành (Buổi 1 & Buổi 2)
 
@@ -107,3 +107,83 @@ Thay toàn bộ dữ liệu lưu tạm trên RAM (Buổi 1, 2) bằng cơ sở d
    dotnet run --project Buoi-3/MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
    ```
 
+
+
+---
+
+## Buổi 4: Thiết kế Kiến trúc Giao diện WinForms Shell & Điều hướng Phân quyền RBAC (`Buoi-4/`)
+
+Chuyển đổi toàn bộ các Form rời rạc thành kiến trúc **Single-Form Shell (`FormMainShell`)** gồm thanh điều hướng bên trái (`panelSidebar`), thanh tiêu đề trạng thái người dùng (`panelTopHeader`) và vùng làm việc nhúng động (`panelMainContent`), tích hợp phân quyền **RBAC 3 vai trò (`Admin`, `Cashier`, `Warehouse`)** và bảo vệ phân quyền hai lớp (**Defense-in-Depth**).
+
+### 1. Kiến trúc `FormMainShell` & Danh sách các Form con nhúng động
+- **`FormMainShell.cs`**: Khung điều khiển trung tâm kích thước chuẩn HD (`1280x720`), sử dụng kỹ thuật nhúng động `childForm.TopLevel = false`, `FormBorderStyle = None`, `Dock = DockStyle.Fill`, tự động giải phóng Form cũ trước khi nạp Form mới và đồng bộ hiệu ứng nút đang chọn (`HighlightActiveButton`).
+- **Danh sách 6 Form con nghiệp vụ nhúng động**:
+  1. `FormPOS.cs`: Quầy bán hàng & thu ngân POS (quét mã vạch Barcode + phím `Enter`, chọn nhanh sản phẩm, tra cứu khách hàng thân thiết theo SĐT để tích điểm, tính tiền thừa trực tiếp, phím tắt **`F9`** thanh toán).
+  2. `FormCategoryManagement.cs`: Quản lý 15 nhóm hàng rau củ quả sạch Mộc Garden.
+  3. `FormProductManagement.cs`: Quản lý kho hàng & sản phẩm (tìm theo mã vạch/tên, lọc theo nhóm hàng, lọc nhanh cảnh báo hàng sắp hết `StockQuantity <= 20` tô màu nổi bật, Thêm/Sửa/Xóa).
+  4. `FormCustomerManagement.cs`: Quản lý khách hàng thành viên & hạng thẻ (`Chuẩn`, `Bạc`, `Vàng`, `Bạch Kim`).
+  5. `FormQuickReport.cs` *(Bài tập mở rộng)*: Báo cáo doanh thu nhanh với 3 thẻ KPI nổi bật (**Tổng số hóa đơn**, **Tổng doanh thu**, **Mặt hàng bán chạy nhất**) kèm bảo vệ phân quyền hai lớp cấp Action.
+  6. `FormUserManagement.cs`: Quản trị tài khoản nhân viên (tạo tài khoản băm mật khẩu SHA-256, đặt lại mật khẩu, khóa/mở khóa tài khoản `IsActive`).
+
+### 2. Bảng tổng kết phân quyền 3 vai trò (RBAC)
+
+| Vai trò (`Role`) | Tài khoản kiểm thử (Mật khẩu: `123456`) | Màn hình mặc định | Các Form được phép mở | Quyền hạn bị chặn tuyệt đối |
+| :--- | :--- | :--- | :--- | :--- |
+| **`Admin`** | `admin` (hoặc `admin01`, `manager01`) | `FormCategoryManagement` | Toàn bộ 6 Form (`POS`, `Danh mục`, `Sản phẩm`, `Khách hàng`, `Báo cáo`, `Tài khoản`) | Không bị chặn (Toàn quyền hệ thống) |
+| **`Cashier`** | `cashier01` .. `cashier09` | `FormPOS` | `FormPOS`, `FormCustomerManagement` | Quản lý kho/danh mục, sửa giá sản phẩm, xem báo cáo doanh thu, quản trị tài khoản |
+| **`Warehouse`** | `warehouse01` .. `warehouse03` (hoặc `ware01`) | `FormProductManagement` | `FormProductManagement`, `FormCategoryManagement` | Bán hàng POS, quản lý khách hàng, xem báo cáo tài chính, quản trị tài khoản |
+
+> *Ghi chú*: `AuthController` xác thực trực tiếp trên bảng `Users` trong SQL Server (`PhungVanHieuMocGardenDb`), hỗ trợ đồng thời mật khẩu kiểm thử `123456` và mật khẩu băm SHA-256 của Buổi 3 (`admin@123`, `manager@123`, `cashier@123`, `wh@123`), đồng thời chặn đăng nhập nếu tài khoản bị khóa (`staff_lock`, `IsActive = false`).
+
+### 3. Cách chạy Buổi 4
+```powershell
+dotnet run --project Buoi-4/MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http
+dotnet run --project Buoi-4/MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
+```
+
+---
+
+## Buổi 5: ADO.NET Nâng cao, Stored Procedure & Giao dịch POS Checkout chuẩn ACID (`Buoi-5/`)
+
+Hoàn thiện tầng truy xuất dữ liệu hiệu năng cao bằng **ADO.NET thuần (`Microsoft.Data.SqlClient`)**, tối ưu báo cáo ca bán bằng **Stored Procedure**, và bảo vệ toàn vẹn chuỗi giao dịch thanh toán/hủy đơn đa bảng bằng **`SqlTransaction` (ACID)** cho **Tiệm Rau củ quả sạch Mộc Garden**.
+
+### 1. Cấu trúc Solution `Buoi-5/MiniSupermarket.slnx`
+- **`Buoi-5/ThucHanhAdoNet_Tiet1`**: Ứng dụng Console thực hành 3 bài tập nền tảng Tiết 1:
+  - Bài 1: Đếm tổng số mặt hàng rau củ quả bằng `ExecuteScalar()`.
+  - Bài 2: Cập nhật tồn kho an toàn chống SQL Injection bằng `ExecuteNonQuery()` và `SqlParameter`.
+  - Bài 3: Đọc duyệt danh sách 20 sản phẩm Mộc Garden tốc độ cao bằng `SqlDataReader`.
+- **`Buoi-5/ThucHanhTransaction_Tiet4`**: Ứng dụng Console mô phỏng trừ kho đa bước và kiểm chứng cơ chế tự động hoàn tác `transaction.Rollback()` khi mặt hàng thứ 2 vượt quá tồn kho thực tế.
+- **`Buoi-5/Database/Buoi5_StoredProcedures.sql`** (đã tích hợp sẵn vào cuối `MocGardenDb.sql` và tự động đồng bộ qua `StoredProcedureInitializer.cs`):
+  - `sp_GetRevenueByCashier`: Thống kê tổng đơn, tổng doanh thu và điểm thưởng phát hành theo từng thu ngân.
+  - `sp_GetRevenueByDateRange` *(Bài tập 3.1)*: Thống kê doanh thu ca bán theo khoảng ngày `@FromDate` - `@ToDate`.
+  - `sp_GetTop5SellingProducts` *(Bài tập 3.2)*: Thống kê Top 5 mặt hàng rau củ quả Mộc Garden bán chạy nhất.
+- **`Buoi-5/MiniSupermarket.API`**:
+  - **`AdoProductController` (`/api/ado-products`)**:
+    - `GET /api/ado-products/barcode/{barcode}`: Tra cứu mã vạch siêu tốc (Connected Mode - `SqlDataReader` + `@Barcode`), ví dụ `8936001000011` (*Cải xanh hữu cơ*).
+    - `GET /api/ado-products/disconnected-cache`: Nạp danh sách lưu đệm trên RAM (Disconnected Mode - `DataTable` & `SqlDataAdapter.Fill()`).
+    - `GET /api/ado-products/filter-stock?minStock=20` *(Bài tập 2.1)*: Cảnh báo mặt hàng sắp hết tồn kho bằng `SqlDataReader`.
+    - `GET /api/ado-products/count-by-category` *(Bài tập 2.2)*: Đếm số lượng sản phẩm theo nhóm danh mục bằng `DataTable`.
+  - **`ReportsController` (`/api/reports`)**:
+    - `GET /api/reports/revenue-by-cashier`: Gọi `sp_GetRevenueByCashier` (`CommandType.StoredProcedure` + xử lý an toàn `DBNull.Value`).
+    - `GET /api/reports/revenue-by-date-range`: Gọi `sp_GetRevenueByDateRange`.
+    - `GET /api/reports/top5-selling-products`: Gọi `sp_GetTop5SellingProducts`.
+  - **`CheckoutController` (`/api/checkout`)**:
+    - `POST /api/checkout`: Giao dịch thanh toán POS khép kín 4 bước bọc trong `SqlTransaction` (**1.** Tạo `Orders` lấy `OUTPUT INSERTED.OrderId` -> **2.** Kiểm tra tồn kho & lưu `OrderDetails` -> **3.** Khấu trừ `Products.StockQuantity` -> **4.** Cộng `Customers.RewardPoints` theo quy tắc `1 điểm / 10.000đ`). Tự động `Rollback()` sạch sẽ và trả `400 BadRequest` nếu bất kỳ món hàng nào vượt tồn kho thực tế.
+    - `DELETE /api/checkout/cancel/{orderId}` *(Bài tập mở rộng Tiết 5)*: Hủy đơn hàng bán lẻ, hoàn trả tồn kho cho từng mặt hàng, khấu trừ điểm thưởng đã cộng và xóa chi tiết/hóa đơn trong cùng một `SqlTransaction`.
+- **`Buoi-5/MiniSupermarket.WinForms`**:
+  - `FormPOS` kết nối trực tiếp `GET /api/ado-products/barcode/{barcode}`, nạp bộ đệm `disconnected-cache`, thanh toán qua `POST /api/checkout` (cho phép sửa trực tiếp cột `SL` trên lưới giỏ hàng để kiểm chứng kịch bản mua vượt kho `999` kích hoạt `Rollback()`), và tích hợp nút **Hủy đơn & Hoàn kho** (`DELETE /api/checkout/cancel/{orderId}`).
+  - `FormQuickReport` kết nối trực tiếp bộ 3 Stored Procedures của `ReportsController`, hiển thị song song bảng Doanh thu theo Thu ngân và Top 5 Rau củ quả bán chạy nhất.
+
+### 2. Cách chạy & Kiểm thử Buổi 5
+1. Tạo CSDL `PhungVanHieuMocGardenDb` và các Stored Procedures (nếu chưa tạo):
+   - Chạy `Buoi-5/Database/MocGardenDb.sql` (hoặc chạy `Update-Database` rồi chạy `Buoi-5/Database/Buoi5_StoredProcedures.sql` trên SSMS; khi khởi chạy API hệ thống cũng tự động kiểm tra và tạo đủ 3 Stored Procedures).
+2. Khởi chạy Backend API và WinForms Client Buổi 5:
+   ```powershell
+   dotnet run --project Buoi-5/MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http
+   dotnet run --project Buoi-5/MiniSupermarket.WinForms/MiniSupermarket.WinForms.csproj
+   ```
+3. Chạy 2 bài thực hành Console (Tiết 1 & Tiết 4):
+   ```powershell
+   dotnet run --project Buoi-5/ThucHanhAdoNet_Tiet1/ThucHanhAdoNet_Tiet1.csproj
+   dotnet run --project Buoi-5/ThucHanhTransaction_Tiet4/ThucHanhTransaction_Tiet4.csproj
+   ```
