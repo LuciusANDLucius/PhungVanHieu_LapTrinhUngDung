@@ -1,4 +1,6 @@
-﻿# PhungVanHieu_LapTrinhUngDung — Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng: Tiệm Rau củ quả sạch Mộc Garden
+# PhungVanHieu_LapTrinhUngDung
+
+- **Sinh viên thực hiện**: **Phùng Văn Hiếu** — **MSSV**: `2124110192` — **Lớp**: `CCQ2411E` — Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng: Tiệm Rau củ quả sạch Mộc Garden
 
 Đồ án môn học **Lập trình ứng dụng** — Hệ thống quản lý kho hàng và bán hàng đa tầng cho **Tiệm Rau củ quả sạch Mộc Garden**, gồm Backend Web API (`MiniSupermarket.API`) và Client Windows Forms (`MiniSupermarket.WinForms`) kết nối CSDL SQL Server `PhungVanHieuMocGardenDb`.
 

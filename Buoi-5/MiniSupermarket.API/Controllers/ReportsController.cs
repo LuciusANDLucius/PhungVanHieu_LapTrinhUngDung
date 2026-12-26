@@ -1,6 +1,6 @@
-﻿/*
+/*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Ngay tao: 26/12/2026
  * Mo ta: Controller ADO.NET thuc thi Stored Procedure xuat bao cao ca ban & Top san pham
  */
@@ -77,7 +77,7 @@ namespace MiniSupermarket.API.Controllers
                         return StatusCode(500, new
                         {
                             success = false,
-                            message = "Lá»—i thá»±c thi Stored Procedure trÃªn SQL Server: " + ex.Message
+                            message = "Lỗi thực thi Stored Procedure trên SQL Server: " + ex.Message
                         });
                     }
                 }
@@ -107,7 +107,7 @@ namespace MiniSupermarket.API.Controllers
 
             if (start > end)
             {
-                return BadRequest(new { success = false, message = "NgÃ y báº¯t Ä‘áº§u khÃ´ng Ä‘Æ°á»£c lá»›n hÆ¡n ngÃ y káº¿t thÃºc!" });
+                return BadRequest(new { success = false, message = "Ngày bắt đầu không được lớn hơn ngày kết thúc!" });
             }
 
             var reportList = new List<CashierRevenueDto>();
@@ -148,7 +148,7 @@ namespace MiniSupermarket.API.Controllers
                     return StatusCode(500, new
                     {
                         success = false,
-                        message = "Lá»—i thá»±c thi sp_GetRevenueByDateRange: " + ex.Message
+                        message = "Lỗi thực thi sp_GetRevenueByDateRange: " + ex.Message
                     });
                 }
             }
@@ -207,7 +207,7 @@ namespace MiniSupermarket.API.Controllers
                     return StatusCode(500, new
                     {
                         success = false,
-                        message = "Lá»—i thá»±c thi sp_GetTop5SellingProducts: " + ex.Message
+                        message = "Lỗi thực thi sp_GetTop5SellingProducts: " + ex.Message
                     });
                 }
             }
@@ -218,7 +218,7 @@ namespace MiniSupermarket.API.Controllers
                 generatedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
                 bestSeller = topProducts.Count > 0
                     ? $"{topProducts[0].ProductName} ({topProducts[0].TotalQuantitySold} SP)"
-                    : "ChÆ°a cÃ³ dá»¯ liá»‡u bÃ¡n hÃ ng",
+                    : "Chưa có dữ liệu bán hàng",
                 data = topProducts
             });
         }

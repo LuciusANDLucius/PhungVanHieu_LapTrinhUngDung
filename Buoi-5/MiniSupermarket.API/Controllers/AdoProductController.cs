@@ -1,6 +1,6 @@
-﻿/*
+/*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Ngay tao: 26/12/2026
  * Mo ta: Controller ADO.NET thuan - Tra cuu ma vach sieu toc (Connected Mode),
  *        demo DataTable (Disconnected Mode) va cac Bai tap thuc hanh 2.1, 2.2
@@ -51,7 +51,7 @@ namespace MiniSupermarket.API.Controllers
             // 1. Kiem tra tinh hop le cua tham so dau vao
             if (string.IsNullOrWhiteSpace(barcode))
             {
-                return BadRequest(new { message = "MÃ£ váº¡ch khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng!" });
+                return BadRequest(new { message = "Mã vạch không được để trống!" });
             }
 
             // 2. Lay chuoi ket noi toi SQL Server
@@ -98,13 +98,13 @@ namespace MiniSupermarket.API.Controllers
                     catch (SqlException ex)
                     {
                         // Bat loi neu ket noi CSDL gap su co
-                        return StatusCode(500, new { message = "Lá»—i truy váº¥n SQL: " + ex.Message });
+                        return StatusCode(500, new { message = "Lỗi truy vấn SQL: " + ex.Message });
                     }
                 }
             } // Ket thuc using, connection.Close() tu dong duoc thuc thi tai day
 
             // 9. Neu khong tim thay san pham nao khop ma vach -> Tra ve 404 Not Found
-            return NotFound(new { message = $"KhÃ´ng tÃ¬m tháº¥y sáº£n pháº©m cÃ³ mÃ£ váº¡ch: {barcode}" });
+            return NotFound(new { message = $"Không tìm thấy sản phẩm có mã vạch: {barcode}" });
         }
 
         // =========================================================================
@@ -141,7 +141,7 @@ namespace MiniSupermarket.API.Controllers
             }
             catch (SqlException ex)
             {
-                return StatusCode(500, new { message = "Lá»—i náº¡p bá»™ nhá»› Ä‘á»‡m DataTable: " + ex.Message });
+                return StatusCode(500, new { message = "Lỗi nạp bộ nhớ đệm DataTable: " + ex.Message });
             }
 
             // 5. Thao tac doc lap tren bo nho RAM (Khong can ket noi toi SQL Server nua)
@@ -176,7 +176,7 @@ namespace MiniSupermarket.API.Controllers
         {
             if (minStock < 0)
             {
-                return BadRequest(new { message = "NgÆ°á»¡ng tá»“n kho minStock khÃ´ng Ä‘Æ°á»£c Ã¢m!" });
+                return BadRequest(new { message = "Ngưỡng tồn kho minStock không được âm!" });
             }
 
             string connectionString = _configuration.GetConnectionString("DefaultConnection")!;
@@ -213,7 +213,7 @@ namespace MiniSupermarket.API.Controllers
                     }
                     catch (SqlException ex)
                     {
-                        return StatusCode(500, new { message = "Lá»—i truy váº¥n lá»c tá»“n kho: " + ex.Message });
+                        return StatusCode(500, new { message = "Lỗi truy vấn lọc tồn kho: " + ex.Message });
                     }
                 }
             }
@@ -255,7 +255,7 @@ namespace MiniSupermarket.API.Controllers
             }
             catch (SqlException ex)
             {
-                return StatusCode(500, new { message = "Lá»—i thá»‘ng kÃª nhÃ³m danh má»¥c: " + ex.Message });
+                return StatusCode(500, new { message = "Lỗi thống kê nhóm danh mục: " + ex.Message });
             }
 
             var summary = new List<CategoryProductCountDto>();
