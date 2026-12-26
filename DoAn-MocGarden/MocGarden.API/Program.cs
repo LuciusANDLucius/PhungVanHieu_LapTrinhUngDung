@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Do an: Thiet ke va Lap trinh Phan mem Quan ly Kho hang va Ban hang da tang - Tiem Rau cu qua sach Moc Garden
  * Mo ta: Entry point Backend API trung tam + Cong Web Truy xuat QR Mobile (/trace/{code})
  */
@@ -47,7 +47,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "Mộc Garden Enterprise API (Đa tầng - Dấu mộc số QC - QR Traceability)",
         Version = "v1",
-        Description = "Đồ án Quản lý Kho hàng đa tầng FEFO, Kiểm soát 3 nguồn hàng, Dấu mộc số QC & Truy xuất QR - SV: Phùng Văn Hiếu (2414110192)"
+        Description = "Đồ án Quản lý Kho hàng đa tầng FEFO, Kiểm soát 3 nguồn hàng, Dấu mộc số QC & Truy xuất QR - SV: Phùng Văn Hiếu (2124110192)"
     });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
@@ -79,7 +79,7 @@ if (args.Length >= 2 && args[0] == "--export-sql")
     var exportDb = exportScope.ServiceProvider.GetRequiredService<MocGardenDbContext>();
     string header =
         "-- =============================================================================\r\n" +
-        "-- Ho ten sinh vien: Phung Van Hieu | MSSV: 2414110192\r\n" +
+        "-- Ho ten sinh vien: Phung Van Hieu | MSSV: 2124110192\r\n" +
         "-- Do an: Thiet ke va Lap trinh Phan mem Quan ly Kho hang va Ban hang da tang\r\n" +
         "-- Chu de: Tiem Rau cu qua sach Moc Garden (CSDL: PhungVanHieuMocGardenEnterpriseDb)\r\n" +
         "-- =============================================================================\r\n" +
@@ -88,9 +88,9 @@ if (args.Length >= 2 && args[0] == "--export-sql")
         "GO\r\n" +
         "USE [PhungVanHieuMocGardenEnterpriseDb];\r\n" +
         "GO\r\n\r\n";
-    string ddl = exportDb.Database.GenerateCreateScript();
+    string ddl = exportDb.Database.GenerateCreateScript() + EnterpriseStoredProcedureInitializer.BuildSqlFooter();
     Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[1]))!);
-    File.WriteAllText(args[1], header + ddl, new UTF8Encoding(true));
+    File.WriteAllText(args[1], header + ddl, new UTF8Encoding(false));
     Console.WriteLine($"Exported SQL script to: {args[1]}");
     return;
 }
@@ -105,7 +105,8 @@ using (var scope = app.Services.CreateScope())
             var probeBuilder = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(connectionString)
             {
                 InitialCatalog = "master",
-                ConnectTimeout = 2
+                ConnectTimeout = 2,
+                ConnectRetryCount = 0
             };
             using var probe = new Microsoft.Data.SqlClient.SqlConnection(probeBuilder.ConnectionString);
             probe.Open();
@@ -113,6 +114,7 @@ using (var scope = app.Services.CreateScope())
 
             var db = scope.ServiceProvider.GetRequiredService<MocGardenDbContext>();
             db.Database.EnsureCreated();
+            EnterpriseStoredProcedureInitializer.EnsureStoredProcedures(connectionString, app.Logger);
         }
     }
     catch (Exception ex)

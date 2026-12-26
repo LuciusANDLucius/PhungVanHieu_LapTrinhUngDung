@@ -1,13 +1,16 @@
-﻿# PhungVanHieu_LapTrinhUngDung — Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng: Tiệm Rau củ quả sạch Mộc Garden
+# PhungVanHieu_LapTrinhUngDung — Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng: Tiệm Rau củ quả sạch Mộc Garden
 
-Đồ án môn học **Lập trình ứng dụng** — Hệ thống quản lý kho hàng và bán hàng đa tầng cho **Tiệm Rau củ quả sạch Mộc Garden**, gồm Backend Web API (`MiniSupermarket.API`) và Client Windows Forms (`MiniSupermarket.WinForms`) kết nối CSDL SQL Server `PhungVanHieuMocGardenDb`.
+- **Sinh viên thực hiện**: **Phùng Văn Hiếu** — **MSSV**: `2124110192` — **Lớp**: `CCQ2411E`
+
+Đồ án môn học **Lập trình ứng dụng** — Hệ thống quản lý kho hàng và bán hàng đa tầng cho **Tiệm Rau củ quả sạch Mộc Garden**, gồm Backend Web API (`MiniSupermarket.API` / `MocGarden.API`), Client Windows Forms và Cổng Mobile Web Truy xuất QR.
 
 ## Cấu trúc Repository theo từng buổi thực hành
 
 - `Buoi-2/`: Mã nguồn Buổi 2 (Xác thực JWT Bearer, phân quyền Role-based, kiểm tra dữ liệu Data Annotations).
 - `Buoi-3/`: Mã nguồn Buổi 3 (Tích hợp SQL Server & EF Core Code-First, đủ 6 bảng 3NF, Data Seeding ≥ 15 dòng/bảng chủ đề Mộc Garden).
 - `Buoi-4/`: Mã nguồn Buổi 4 (Kiến trúc giao diện Single-Form Shell `FormMainShell`, nhúng động 6 Form con, phân quyền RBAC 3 vai trò `Admin` / `Cashier` / `Warehouse` & bảo vệ hai lớp Defense-in-Depth).
-- `Buoi-5/`: Mã nguồn Buổi 5 hoàn chỉnh nhất (ADO.NET nâng cao Connected/Disconnected Mode, bộ 3 Stored Procedures báo cáo doanh thu & Top sản phẩm, giao dịch POS thanh toán & hủy đơn hoàn kho chuẩn ACID với `SqlTransaction`, kèm 2 project Console thực hành Tiết 1 & Tiết 4).
+- `Buoi-5/`: Mã nguồn Buổi 5 chuẩn bài giảng (ADO.NET nâng cao Connected/Disconnected Mode, bộ 3 Stored Procedures báo cáo doanh thu & Top sản phẩm, giao dịch POS thanh toán & hủy đơn hoàn kho chuẩn ACID với `SqlTransaction`, kèm 2 project Console thực hành Tiết 1 & Tiết 4).
+- `DoAn-MocGarden/`: Đồ án mở rộng 3 mảnh ghép (Backend API + WinForms 5 vai trò in Tem QR/Barcode + Mobile Web Truy xuất QR `/trace`), tích hợp đầy đủ ADO.NET Connected/Disconnected `DataTable`, 3 Stored Procedures và `SqlTransaction` Thanh toán/Hủy đơn của Buổi 5.
 
 ## Các chức năng đã hoàn thành (Buổi 1 & Buổi 2)
 
@@ -175,8 +178,9 @@ Hoàn thiện tầng truy xuất dữ liệu hiệu năng cao bằng **ADO.NET t
   - `FormQuickReport` kết nối trực tiếp bộ 3 Stored Procedures của `ReportsController`, hiển thị song song bảng Doanh thu theo Thu ngân và Top 5 Rau củ quả bán chạy nhất.
 
 ### 2. Cách chạy & Kiểm thử Buổi 5
-1. Tạo CSDL `PhungVanHieuMocGardenDb` và các Stored Procedures (nếu chưa tạo):
-   - Chạy `Buoi-5/Database/MocGardenDb.sql` (hoặc chạy `Update-Database` rồi chạy `Buoi-5/Database/Buoi5_StoredProcedures.sql` trên SSMS; khi khởi chạy API hệ thống cũng tự động kiểm tra và tạo đủ 3 Stored Procedures).
+1. Tạo CSDL `PhungVanHieuMocGardenDb` và các Stored Procedures:
+   - Khi khởi chạy `Buoi-5/MiniSupermarket.API`, hệ thống **tự động chạy `Migrate()` tạo CSDL 6 bảng + nạp dữ liệu mẫu Mộc Garden (`>= 15` dòng/bảng) và tự động tạo đủ 3 Stored Procedures** nếu SQL Server đang hoạt động.
+   - Hoặc chạy trực tiếp `Buoi-5/Database/MocGardenDb.sql` (đã tích hợp sẵn lệnh `CREATE DATABASE`, dữ liệu mẫu và cả 3 Stored Procedures; hoặc chạy riêng `Buoi-5/Database/Buoi5_StoredProcedures.sql` trên SSMS).
 2. Khởi chạy Backend API và WinForms Client Buổi 5:
    ```powershell
    dotnet run --project Buoi-5/MiniSupermarket.API/MiniSupermarket.API.csproj --launch-profile http
@@ -184,7 +188,7 @@ Hoàn thiện tầng truy xuất dữ liệu hiệu năng cao bằng **ADO.NET t
    ```
 3. Chạy 2 bài thực hành Console (Tiết 1 & Tiết 4):
    ```powershell
-   dotnet run --project Buoi-5/ThucHanhAdoNet_Tiet1/ThucHanhAdoNet_Tiet1.csproj
+   dotnet run --project Buoi-5/ThucHanhAdoNet_Tiet1/ThucHanhAdoNet_Tiet1.csproj -- --all
    dotnet run --project Buoi-5/ThucHanhTransaction_Tiet4/ThucHanhTransaction_Tiet4.csproj
    ```
 
@@ -193,13 +197,14 @@ Hoàn thiện tầng truy xuất dữ liệu hiệu năng cao bằng **ADO.NET t
 
 ## Đồ án Mở rộng Hoàn chỉnh (`DoAn-MocGarden/`): Hệ thống Quản lý Kho hàng Đa tầng FEFO, Kiểm soát 3 Nguồn hàng, Dấu mộc số QC & Truy xuất QR Chống giả
 
-- **Sinh viên thực hiện**: **Phùng Văn Hiếu** — **MSSV**: `2414110192`
+- **Sinh viên thực hiện**: **Phùng Văn Hiếu** — **MSSV**: `2124110192`
 - **Đề tài**: *Thiết kế và Lập trình Phần mềm Quản lý Kho hàng và Bán hàng đa tầng — Tiệm Rau củ quả sạch Mộc Garden*
 - **CSDL trung tâm**: `PhungVanHieuMocGardenEnterpriseDb` (10 bảng chuẩn 3NF, lưu tập trung qua REST API, không kết nối cục bộ từ WinForms).
 
 ### 1. Kiến trúc 3 Mảnh Ghép Đồng Bộ
 1. **Backend API trung tâm (`DoAn-MocGarden/MocGarden.API`)**:
-   - Xử lý toàn bộ kiểm soát pháp lý 3 nguồn hàng, phân quyền 5 vai trò chống gian lận, ký số `HMAC-SHA256` ("Dấu mộc số" QC), điều phối kho đa tầng theo nguyên tắc **FEFO**, quản lý tem Serial chống sao chép và giao dịch POS đa bảng bọc trong **`SqlTransaction` (ACID)**.
+   - Xử lý toàn bộ kiểm soát pháp lý 3 nguồn hàng, phân quyền 5 vai trò chống gian lận, ký số `HMAC-SHA256` ("Dấu mộc số" QC), điều phối kho đa tầng theo nguyên tắc **FEFO**, quản lý tem Serial chống sao chép và giao dịch POS đa bảng (Thanh toán `POST /api/pos/checkout` & Hủy đơn hoàn kệ Tầng 1 + mở khóa Tem Serial `DELETE /api/pos/cancel/{orderId}`) bọc trong **`SqlTransaction` (ACID)**.
+   - Tích hợp đầy đủ các chuẩn kỹ thuật **Buổi 5**: `AdoProductController` (`/api/ado-products/barcode/{barcode}` với `SqlDataReader`, `/api/ado-products/disconnected-cache` & `count-by-category` với `DataTable` + `SqlDataAdapter`, `/api/ado-products/filter-stock`) và bộ 3 **Stored Procedures** (`sp_GetRevenueByCashier`, `sp_GetRevenueByDateRange`, `sp_GetTop5SellingProducts` qua `/api/reports/...` & `Enterprise_StoredProcedures.sql`).
 2. **Ứng dụng Nội bộ Đa vai trò (`DoAn-MocGarden/MocGarden.WinForms`)**:
    - Kiến trúc Single-Form Shell phục vụ nhân sự nội bộ (Trang trại, QC, Thủ kho đa tầng, Thu ngân, Admin), tích hợp thư viện **`QRCoder`** và bộ dựng **Barcode 1D Code-128B chuẩn ISO/IEC 15417** để in tem nhãn màu 3 nguồn gốc + hỗ trợ súng quét mã vạch HID và giả lập cân điện tử tại quầy POS.
 3. **Trang Web Truy xuất Nguồn gốc cho Khách hàng (`Mobile Web` tại `/trace` & `/trace/{code}`)**:
@@ -228,7 +233,7 @@ Tất cả tài khoản mẫu trong `DoAn-MocGarden` dùng mật khẩu kiểm t
 ### 4. Cách Chạy & Kịch Bản Bảo Vệ Đồ Án (`DoAn-MocGarden/`)
 
 1. **Khởi tạo CSDL** `PhungVanHieuMocGardenEnterpriseDb`:
-   - Khi khởi chạy `MocGarden.API`, hệ thống sẽ **tự động tạo CSDL và nạp sẵn toàn bộ dữ liệu mẫu + 4 bản chụp chứng nhận gốc** nếu SQL Server đang chạy; hoặc bạn có thể chạy trực tiếp file script [DoAn-MocGarden/Database/MocGardenEnterpriseDb.sql](file:///c:/Users/nothi/OneDrive/Desktop/datvemaybay/PhungVanHieu_LapTrinhUngDung/DoAn-MocGarden/Database/MocGardenEnterpriseDb.sql) trên SSMS.
+   - Khi khởi chạy `MocGarden.API`, hệ thống sẽ **tự động tạo CSDL, nạp sẵn toàn bộ dữ liệu mẫu + 4 bản chụp chứng nhận gốc và đồng bộ 3 Stored Procedures Buổi 5** nếu SQL Server đang chạy; hoặc bạn có thể chạy trực tiếp file script `DoAn-MocGarden/Database/MocGardenEnterpriseDb.sql` (kèm `DoAn-MocGarden/Database/Enterprise_StoredProcedures.sql`) trên SSMS.
 2. **Chạy Backend API + Cổng Mobile Web QR (cổng `5250`)**:
    ```powershell
    dotnet run --project DoAn-MocGarden/MocGarden.API/MocGarden.API.csproj --launch-profile http

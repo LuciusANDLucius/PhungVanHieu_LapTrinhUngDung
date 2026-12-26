@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Mo ta: Quan ly Kho da tang (Tang 2 -> Tang 1 theo nguyen tac FEFO), Sinh Tem QR/Barcode Serial & Xuat huy/Thu hoi (StockDisposal)
  */
 using Microsoft.AspNetCore.Authorization;

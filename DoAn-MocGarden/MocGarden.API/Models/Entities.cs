@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Do an: Thiet ke va Lap trinh Phan mem Quan ly Kho hang va Ban hang da tang - Tiem Rau cu qua sach Moc Garden
  * Mo ta: Tap hop 10 thuc the CSDL chuan 3NF phuc vu Truy xuat 3 nguon hang, Dau moc so QC, Kho da tang FEFO & Tem Serial chong gia
  */

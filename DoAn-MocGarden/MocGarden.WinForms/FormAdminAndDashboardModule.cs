@@ -63,7 +63,7 @@ namespace MocGarden.WinForms
             split.Panel1.Controls.Add(_dgvNearExpiry);
             split.Panel1.Controls.Add(lblLeft);
 
-            var lblRight = new Label { Text = "💰 Thống kê Doanh thu theo Nhân viên Thu ngân:", Dock = DockStyle.Top, Height = 30, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Padding = new Padding(6) };
+            var lblRight = new Label { Text = "💰 Doanh thu theo Thu ngân (Stored Procedure sp_GetRevenueByCashier):", Dock = DockStyle.Top, Height = 30, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Padding = new Padding(6) };
             split.Panel2.Controls.Add(_dgvCashierRev);
             split.Panel2.Controls.Add(lblRight);
 
@@ -202,6 +202,21 @@ namespace MocGarden.WinForms
                     _dgvCashierRev.DataSource = JsonSerializer.Deserialize<List<CashierRevRow>>(r.GetProperty("cashierStats").GetRawText(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
                 }
 
+                // Uu tien nap bang Doanh thu Thu ngan truc tiep tu Stored Procedure sp_GetRevenueByCashier (Buoi 5 - Tiet 3)
+                try
+                {
+                    var spResp = await client.GetAsync("reports/revenue-by-cashier");
+                    if (spResp.IsSuccessStatusCode)
+                    {
+                        using var spDoc = JsonDocument.Parse(await spResp.Content.ReadAsStringAsync());
+                        if (spDoc.RootElement.TryGetProperty("data", out var spData))
+                        {
+                            _dgvCashierRev.DataSource = JsonSerializer.Deserialize<List<SpCashierRevRow>>(spData.GetRawText(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                        }
+                    }
+                }
+                catch { }
+
                 _certs = await client.GetFromJsonAsync<List<CertificateVm>>("master/certificates") ?? new();
                 _dgvCerts.DataSource = _certs.Select(c => new
                 {
@@ -284,6 +299,14 @@ namespace MocGarden.WinForms
             public int TotalOrders { get; set; }
             public decimal TotalRevenue { get; set; }
             public int TotalPoints { get; set; }
+        }
+
+        private class SpCashierRevRow
+        {
+            public string CashierUsername { get; set; } = "";
+            public int TotalOrders { get; set; }
+            public decimal TotalRevenue { get; set; }
+            public int TotalPointsAwarded { get; set; }
         }
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Mo ta: DbContext he thong Do an Moc Garden da tang kem Data Seeding thuc te cho 5 vai tro & 3 nguon hang
  */
 using Microsoft.EntityFrameworkCore;
@@ -30,7 +30,7 @@ namespace MocGarden.API.Data
             Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(raw)));
 
         public static string ComputeDigitalStamp(
-            string batchCode, int productId, string sourceType, string certNo, DateTime expiryDate, string qcUsername, DateTime approvedAt, string secret = "MocGardenQCStampHmacSecret2414110192!!")
+            string batchCode, int productId, string sourceType, string certNo, DateTime expiryDate, string qcUsername, DateTime approvedAt, string secret = "MocGardenQCStampHmacSecret2124110192!!")
         {
             string payload = $"{batchCode}|{productId}|{sourceType}|{certNo}|{expiryDate:yyyy-MM-dd}|{qcUsername}|{approvedAt:yyyy-MM-ddTHH:mm:ss}";
             byte[] hash = HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes(payload));

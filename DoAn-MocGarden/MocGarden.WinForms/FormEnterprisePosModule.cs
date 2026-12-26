@@ -17,6 +17,8 @@ namespace MocGarden.WinForms
 
         private readonly List<PosCartLineVm> _cart = new();
         private int _customerId = 15;
+        private int _lastOrderId = 0;
+        private readonly Label _lblCacheStatus = new() { Text = "Bộ đệm DataTable: Đang nạp...", ForeColor = Color.FromArgb(22, 128, 72), Font = new Font("Segoe UI", 8.5F, FontStyle.Italic), AutoSize = true };
         private readonly Random _rng = new();
 
         public FormEnterprisePosModule()
@@ -129,17 +131,32 @@ namespace MocGarden.WinForms
 
             scanPanel.Controls.AddRange(new Control[] { lblScan, _txtScannerInput, lblWeight, _nudScaleKg, btnReadScale, flowDemo });
 
-            var bottomActions = new Panel { Dock = DockStyle.Bottom, Height = 42, BackColor = Color.White };
-            var btnRemoveRow = new Button { Text = "Xóa dòng chọn khỏi giỏ", Location = new Point(10, 6), Size = new Size(165, 30) };
+            var bottomActions = new Panel { Dock = DockStyle.Bottom, Height = 44, BackColor = Color.White };
+            var btnRemoveRow = new Button { Text = "Xóa dòng chọn khỏi giỏ", Location = new Point(10, 7), Size = new Size(165, 30) };
             btnRemoveRow.Click += (_, _) =>
             {
-                if (_dgvCart.CurrentRow?.DataBoundItem is PosCartLineVm line)
+                if (_dgvCart.CurrentRow?.DataBoundItem != null && _dgvCart.CurrentRow.Index >= 0 && _dgvCart.CurrentRow.Index < _cart.Count)
                 {
-                    _cart.Remove(line);
+                    _cart.RemoveAt(_dgvCart.CurrentRow.Index);
                     RefreshCartGrid();
                 }
             };
-            bottomActions.Controls.Add(btnRemoveRow);
+
+            var btnCancelOrder = new Button
+            {
+                Text = "↩️ Hủy đơn & Hoàn kho/Tem (ACID)",
+                Location = new Point(185, 7),
+                Size = new Size(235, 30),
+                BackColor = Color.FromArgb(211, 84, 0),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Font = new Font("Segoe UI", 8.8F, FontStyle.Bold)
+            };
+            btnCancelOrder.FlatAppearance.BorderSize = 0;
+            btnCancelOrder.Click += BtnCancelOrder_Click;
+
+            _lblCacheStatus.Location = new Point(432, 14);
+            bottomActions.Controls.AddRange(new Control[] { btnRemoveRow, btnCancelOrder, _lblCacheStatus });
 
             panelLeft.Controls.Add(_dgvCart);
             panelLeft.Controls.Add(bottomActions);
@@ -156,6 +173,71 @@ namespace MocGarden.WinForms
                     btnCheckout.PerformClick();
                 }
             };
+
+            Load += async (_, _) => await LoadDisconnectedDataTableCacheAsync();
+        }
+
+        private async Task LoadDisconnectedDataTableCacheAsync()
+        {
+            try
+            {
+                using var client = EnterpriseApi.CreateClient();
+                string raw = await client.GetStringAsync("ado-products/disconnected-cache");
+                using var doc = JsonDocument.Parse(raw);
+                int count = doc.RootElement.GetProperty("totalLoaded").GetInt32();
+                string at = doc.RootElement.GetProperty("cachedAt").GetString() ?? "";
+                _lblCacheStatus.Text = $"⚡ Bộ đệm DataTable (Disconnected): {count} SP ({at})";
+            }
+            catch
+            {
+                _lblCacheStatus.Text = "Bộ đệm DataTable: Chưa kết nối API";
+            }
+        }
+
+        private async void BtnCancelOrder_Click(object? sender, EventArgs e)
+        {
+            string defaultOrderId = _lastOrderId > 0 ? _lastOrderId.ToString() : "1";
+            using var prompt = new Form
+            {
+                Width = 400,
+                Height = 165,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                Text = "Hủy hóa đơn & Hoàn kệ Tầng 1 + Mở khóa Tem (ACID)",
+                StartPosition = FormStartPosition.CenterParent,
+                MaximizeBox = false,
+                MinimizeBox = false
+            };
+            var lbl = new Label { Left = 18, Top = 18, Width = 350, Text = "Nhập mã OrderId cần hủy (SqlTransaction):" };
+            var txt = new TextBox { Left = 18, Top = 46, Width = 345, Text = defaultOrderId };
+            var btnOk = new Button { Text = "Thực thi Hủy đơn", Left = 130, Width = 130, Top = 84, DialogResult = DialogResult.OK };
+            var btnClose = new Button { Text = "Đóng", Left = 268, Width = 95, Top = 84, DialogResult = DialogResult.Cancel };
+            prompt.Controls.AddRange(new Control[] { lbl, txt, btnOk, btnClose });
+            prompt.AcceptButton = btnOk;
+            prompt.CancelButton = btnClose;
+
+            if (prompt.ShowDialog() != DialogResult.OK || !int.TryParse(txt.Text.Trim(), out int orderId) || orderId <= 0)
+                return;
+
+            try
+            {
+                using var client = EnterpriseApi.CreateClient();
+                var res = await client.DeleteAsync($"pos/cancel/{orderId}");
+                string raw = await res.Content.ReadAsStringAsync();
+                MessageBox.Show(EnterpriseApi.ExtractMessage(raw),
+                    res.IsSuccessStatusCode ? "Hủy đơn & Hoàn kho/Tem Thành công" : "Đã Rollback Giao dịch Hủy đơn",
+                    MessageBoxButtons.OK,
+                    res.IsSuccessStatusCode ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+
+                if (res.IsSuccessStatusCode)
+                {
+                    if (_lastOrderId == orderId) _lastOrderId = 0;
+                    await LoadDisconnectedDataTableCacheAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi kết nối khi hủy đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private Button MakeQuickScanChip(string caption, string scanCode, Color bg)
@@ -368,13 +450,14 @@ namespace MocGarden.WinForms
                 {
                     using var doc = JsonDocument.Parse(raw);
                     var r = doc.RootElement;
+                    _lastOrderId = r.TryGetProperty("orderId", out var oidEl) ? oidEl.GetInt32() : 0;
                     string oc = r.GetProperty("orderCode").GetString() ?? "";
                     decimal amt = r.GetProperty("finalAmount").GetDecimal();
                     int pts = r.GetProperty("rewardPointsAdded").GetInt32();
 
                     MessageBox.Show(
                         $"Thanh toán POS thành công (SqlTransaction ACID)!\n\n" +
-                        $"• Mã hóa đơn: {oc}\n" +
+                        $"• Mã hóa đơn: #{_lastOrderId} ({oc})\n" +
                         $"• Tổng tiền: {amt:N0} đ\n" +
                         $"• Đã trừ tồn Kệ Tầng 1 và khóa trạng thái các Tem Serial sang 'Đã bán'!\n" +
                         $"• Điểm thưởng cộng thêm: +{pts} điểm",
@@ -383,6 +466,7 @@ namespace MocGarden.WinForms
                     _cart.Clear();
                     _txtCash.Clear();
                     RefreshCartGrid();
+                    await LoadDisconnectedDataTableCacheAsync();
                 }
                 else
                 {

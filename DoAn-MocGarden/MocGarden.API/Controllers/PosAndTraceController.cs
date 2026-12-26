@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Mo ta: Quay POS Kep (PrePacked quet tem Serial + BulkByWeight can Kg) boc trong ADO.NET SqlTransaction,
  *        API Truy xuat Nguon goc QR cong khai cho Khach hang & Bao cao Tong hop
  */
@@ -394,6 +394,194 @@ namespace MocGarden.API.Controllers
                     errorDetail = ex.Message
                 });
             }
+        }
+
+        // =========================================================================
+        // 2B. HUY HOA DON BAN LE, HOAN TRA TON KE TANG 1 & MO KHOA TEM SERIAL (ACID SQLTRANSACTION)
+        //     (Bai tap mo rong Tiet 5 Buoi 5 tich hop vao DoAn-MocGarden)
+        // =========================================================================
+        [HttpDelete("pos/cancel/{orderId:int}")]
+        [HttpDelete("checkout/cancel/{orderId:int}")]
+        [Authorize(Roles = "Cashier,Admin")]
+        public IActionResult CancelPosOrderWithTransaction(int orderId)
+        {
+            string actor = User.Identity?.Name ?? "cashier01";
+            string connStr = _config.GetConnectionString("DefaultConnection")!;
+
+            using var connection = new SqlConnection(connStr);
+            connection.Open();
+            using var transaction = connection.BeginTransaction();
+
+            try
+            {
+                // 1. Kiem tra hoa don ton tai va lay CustomerId, RewardPoints, OrderCode
+                int customerId;
+                int pointsToDeduct;
+                string orderCode;
+
+                const string getOrderSql = "SELECT CustomerId, RewardPoints, OrderCode FROM Orders WHERE OrderId = @OrderId";
+                using (var cmdGet = new SqlCommand(getOrderSql, connection, transaction))
+                {
+                    cmdGet.Parameters.AddWithValue("@OrderId", orderId);
+                    using var reader = cmdGet.ExecuteReader();
+                    if (!reader.Read())
+                    {
+                        throw new InvalidOperationException($"Không tìm thấy hóa đơn ID = {orderId} để hủy!");
+                    }
+                    customerId = Convert.ToInt32(reader["CustomerId"]);
+                    pointsToDeduct = Convert.ToInt32(reader["RewardPoints"]);
+                    orderCode = reader["OrderCode"].ToString() ?? string.Empty;
+                }
+
+                // 2. Doc danh sach cac dong OrderDetails (BatchId, StampCode, Quantity)
+                var itemsToRestore = new List<(int BatchId, string? StampCode, decimal Quantity)>();
+                const string getDetailsSql = "SELECT BatchId, StampCode, Quantity FROM OrderDetails WHERE OrderId = @OrderId";
+                using (var cmdDetails = new SqlCommand(getDetailsSql, connection, transaction))
+                {
+                    cmdDetails.Parameters.AddWithValue("@OrderId", orderId);
+                    using var reader = cmdDetails.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        itemsToRestore.Add((
+                            Convert.ToInt32(reader["BatchId"]),
+                            reader["StampCode"] == DBNull.Value ? null : reader["StampCode"].ToString(),
+                            Convert.ToDecimal(reader["Quantity"])
+                        ));
+                    }
+                }
+
+                // 3. Hoan tra ton ke Tang 1 cho tung Lo, khoi phuc Tem Serial ve 'OnShelf_Tier1' & ghi StockMovements
+                foreach (var item in itemsToRestore)
+                {
+                    const string restoreBatchSql = @"
+                        UPDATE Batches
+                        SET Tier1Qty = Tier1Qty + @Qty,
+                            SoldQty = CASE WHEN SoldQty >= @Qty THEN SoldQty - @Qty ELSE 0 END
+                        WHERE BatchId = @BatchId";
+                    using (var cmdBatch = new SqlCommand(restoreBatchSql, connection, transaction))
+                    {
+                        cmdBatch.Parameters.AddWithValue("@Qty", item.Quantity);
+                        cmdBatch.Parameters.AddWithValue("@BatchId", item.BatchId);
+                        cmdBatch.ExecuteNonQuery();
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(item.StampCode))
+                    {
+                        const string restoreStampSql = @"
+                            UPDATE PackageStamps
+                            SET Status = 'OnShelf_Tier1', SoldOrderId = NULL, SoldAt = NULL
+                            WHERE StampCode = @StampCode";
+                        using var cmdStamp = new SqlCommand(restoreStampSql, connection, transaction);
+                        cmdStamp.Parameters.AddWithValue("@StampCode", item.StampCode.Trim());
+                        cmdStamp.ExecuteNonQuery();
+                    }
+
+                    const string insertMovSql = @"
+                        INSERT INTO StockMovements (BatchId, MovementType, FromLocation, ToLocation, Quantity, Note, PerformedByUsername, CreatedAt)
+                        VALUES (@BatchId, 'POS_Cancel_Restore', 'Customer_Return', 'Tier1_RetailShelf', @Qty, @Note, @User, GETDATE())";
+                    using (var cmdMov = new SqlCommand(insertMovSql, connection, transaction))
+                    {
+                        cmdMov.Parameters.AddWithValue("@BatchId", item.BatchId);
+                        cmdMov.Parameters.AddWithValue("@Qty", item.Quantity);
+                        cmdMov.Parameters.AddWithValue("@Note", $"Hủy hóa đơn {orderCode} — hoàn kệ Tầng 1" + (string.IsNullOrWhiteSpace(item.StampCode) ? "" : $" & mở lại tem {item.StampCode}"));
+                        cmdMov.Parameters.AddWithValue("@User", actor);
+                        cmdMov.ExecuteNonQuery();
+                    }
+                }
+
+                // 4. Khau tru diem thuong da cong cho khach hang
+                if (pointsToDeduct > 0)
+                {
+                    const string deductPtsSql = @"
+                        UPDATE Customers
+                        SET RewardPoints = CASE WHEN RewardPoints >= @Pts THEN RewardPoints - @Pts ELSE 0 END
+                        WHERE CustomerId = @CustomerId";
+                    using var cmdPts = new SqlCommand(deductPtsSql, connection, transaction);
+                    cmdPts.Parameters.AddWithValue("@Pts", pointsToDeduct);
+                    cmdPts.Parameters.AddWithValue("@CustomerId", customerId);
+                    cmdPts.ExecuteNonQuery();
+                }
+
+                // 5. Xoa OrderDetails truoc, sau do xoa Orders
+                using (var cmdDelDetails = new SqlCommand("DELETE FROM OrderDetails WHERE OrderId = @OrderId", connection, transaction))
+                {
+                    cmdDelDetails.Parameters.AddWithValue("@OrderId", orderId);
+                    cmdDelDetails.ExecuteNonQuery();
+                }
+
+                using (var cmdDelOrder = new SqlCommand("DELETE FROM Orders WHERE OrderId = @OrderId", connection, transaction))
+                {
+                    cmdDelOrder.Parameters.AddWithValue("@OrderId", orderId);
+                    cmdDelOrder.ExecuteNonQuery();
+                }
+
+                // 6. Xac nhan Commit toan bo giao dich
+                transaction.Commit();
+
+                return Ok(new
+                {
+                    success = true,
+                    orderId,
+                    orderCode,
+                    restoredLines = itemsToRestore.Count,
+                    message = $"Đã hủy hóa đơn #{orderId} ({orderCode}), hoàn trả tồn Kệ Tầng 1 và khôi phục trạng thái Tem Serial (SqlTransaction Commit)!"
+                });
+            }
+            catch (Exception ex)
+            {
+                try { transaction.Rollback(); } catch { }
+                return BadRequest(new
+                {
+                    success = false,
+                    message = "Hủy hóa đơn thất bại, giao dịch đã được Rollback an toàn!",
+                    errorDetail = ex.Message
+                });
+            }
+        }
+
+        // Danh sach 20 hoa don POS gan nhat (SqlDataReader)
+        [HttpGet("pos/recent-orders")]
+        [Authorize(Roles = "Cashier,Admin")]
+        public IActionResult GetRecentPosOrders()
+        {
+            string connStr = _config.GetConnectionString("DefaultConnection")!;
+            var list = new List<object>();
+
+            const string sql = @"
+                SELECT TOP 20 o.OrderId, o.OrderCode, o.CreatedDate, o.CashierUsername,
+                       o.CustomerId, ISNULL(c.CustomerName, N'Khách vãng lai') AS CustomerName,
+                       o.TotalLines, o.FinalAmount, o.RewardPoints
+                FROM Orders o
+                LEFT JOIN Customers c ON o.CustomerId = c.CustomerId
+                ORDER BY o.OrderId DESC";
+
+            try
+            {
+                using var conn = new SqlConnection(connStr);
+                using var cmd = new SqlCommand(sql, conn);
+                conn.Open();
+                using var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    list.Add(new
+                    {
+                        OrderId = Convert.ToInt32(reader["OrderId"]),
+                        OrderCode = reader["OrderCode"].ToString() ?? "",
+                        CreatedDate = Convert.ToDateTime(reader["CreatedDate"]).ToString("dd/MM/yyyy HH:mm"),
+                        CashierUsername = reader["CashierUsername"].ToString() ?? "",
+                        CustomerName = reader["CustomerName"].ToString() ?? "",
+                        TotalLines = Convert.ToInt32(reader["TotalLines"]),
+                        FinalAmount = Convert.ToDecimal(reader["FinalAmount"]),
+                        RewardPoints = Convert.ToInt32(reader["RewardPoints"])
+                    });
+                }
+            }
+            catch (SqlException ex)
+            {
+                return StatusCode(500, new { message = "Lỗi đọc danh sách hóa đơn: " + ex.Message });
+            }
+
+            return Ok(list);
         }
 
         // =========================================================================

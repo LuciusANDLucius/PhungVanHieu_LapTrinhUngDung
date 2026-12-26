@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Mo ta: Nghiep vu Tang Trang trai, Kiem soat khoa tu dong 3 nguon hang & Quy trinh "Dau moc so" QC doc lap
  */
 using Microsoft.AspNetCore.Authorization;
@@ -421,7 +421,7 @@ namespace MocGarden.API.Controllers
             }
 
             DateTime approvedAt = DateTime.Now;
-            string hmacKey = _config["JwtSettings:DigitalStampHmacKey"] ?? "MocGardenQCStampHmacSecret2414110192!!";
+            string hmacKey = _config["JwtSettings:DigitalStampHmacKey"] ?? "MocGardenQCStampHmacSecret2124110192!!";
             string digitalStamp = MocGardenDbContext.ComputeDigitalStamp(
                 batch.BatchCode, batch.ProductId, batch.SourceType, batch.Certificate.CertificateNo,
                 batch.ExpiryDate, qcUsername, approvedAt, hmacKey);

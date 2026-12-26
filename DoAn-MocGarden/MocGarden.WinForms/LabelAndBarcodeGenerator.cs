@@ -1,6 +1,6 @@
 /*
  * Ho ten sinh vien: Phung Van Hieu
- * Ma sinh vien: 2414110192
+ * Ma sinh vien: 2124110192
  * Mo ta: Thu vien sinh Ma QR (QRCoder), Ma vach 1D Code-128B chuan ISO/IEC 15417 va Tem nhan 3 mau nguon goc
  */
 using QRCoder;

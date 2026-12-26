@@ -10,7 +10,7 @@ namespace MocGarden.WinForms
 
         public FormLogin()
         {
-            Text = "Đăng nhập — Hệ thống Đa tầng Mộc Garden (SV: Phùng Văn Hiếu - 2414110192)";
+            Text = "Đăng nhập — Hệ thống Đa tầng Mộc Garden (SV: Phùng Văn Hiếu - 2124110192)";
             ClientSize = new Size(520, 420);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;

@@ -1,5 +1,5 @@
-﻿-- =============================================================================
--- Ho ten sinh vien: Phung Van Hieu | MSSV: 2414110192
+-- =============================================================================
+-- Ho ten sinh vien: Phung Van Hieu | MSSV: 2124110192
 -- Do an: Thiet ke va Lap trinh Phan mem Quan ly Kho hang va Ban hang da tang
 -- Chu de: Tiem Rau cu qua sach Moc Garden (CSDL: PhungVanHieuMocGardenEnterpriseDb)
 -- =============================================================================
@@ -288,9 +288,9 @@ GO
 IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'BatchId', N'ApprovalStatus', N'ApprovedAt', N'ApprovedByFullName', N'ApprovedByUserId', N'ApprovedByUsername', N'BatchCode', N'CertificateId', N'ContractNo', N'CreatedAt', N'CreatedByUsername', N'CustomsDeclarationNo', N'DigitalStampHash', N'DisposedQty', N'ExpiryDate', N'FarmingLogId', N'GrowingAreaCode', N'HarvestOrImportDate', N'InitialQty', N'OriginCountry', N'PhytosanitaryImageUrl', N'PhytosanitaryNo', N'PluCode', N'ProductId', N'QcCheckedAcreage', N'QcCheckedExpiry', N'QcCheckedOrganization', N'QcCheckedScope', N'QcReviewNotes', N'RecallOrDisposalReason', N'SoldQty', N'SourceType', N'Tier1Qty', N'Tier2Qty', N'Tier2StorageZone') AND [object_id] = OBJECT_ID(N'[Batches]'))
     SET IDENTITY_INSERT [Batches] ON;
 INSERT INTO [Batches] ([BatchId], [ApprovalStatus], [ApprovedAt], [ApprovedByFullName], [ApprovedByUserId], [ApprovedByUsername], [BatchCode], [CertificateId], [ContractNo], [CreatedAt], [CreatedByUsername], [CustomsDeclarationNo], [DigitalStampHash], [DisposedQty], [ExpiryDate], [FarmingLogId], [GrowingAreaCode], [HarvestOrImportDate], [InitialQty], [OriginCountry], [PhytosanitaryImageUrl], [PhytosanitaryNo], [PluCode], [ProductId], [QcCheckedAcreage], [QcCheckedExpiry], [QcCheckedOrganization], [QcCheckedScope], [QcReviewNotes], [RecallOrDisposalReason], [SoldQty], [SourceType], [Tier1Qty], [Tier2Qty], [Tier2StorageZone])
-VALUES (3, N'Approved', '2026-12-22T14:15:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-ND-202612-01', 2, N'HD-DLX-2026/128', '2026-12-22T13:00:00.0000000', N'warehouse01', NULL, N'MGSIG-DAE51FEC60077A80879AD59CB504E533', 0.0, '2027-01-05T00:00:00.0000000', NULL, N'VN-68-DALAT-DL09', '2026-12-22T00:00:00.0000000', 40.0, NULL, NULL, NULL, NULL, 3, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Hợp đồng HTX Đà Lạt Xanh hợp lệ, chứng nhận Vinacontrol khớp phạm vi Cà chua bi.', NULL, 0.0, N'Domestic_Partner', 20.0, 20.0, N'Cool_VietGAP'),
-(4, N'Approved', '2026-12-20T10:00:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-NK-202612-01', 3, NULL, '2026-12-20T09:00:00.0000000', N'warehouse02', N'TK-105889234110/NK', N'MGSIG-9D04FA64C2236563E0699094DC766CE1', 0.0, '2027-02-15T00:00:00.0000000', NULL, NULL, '2026-12-20T00:00:00.0000000', 80.0, N'New Zealand', N'/uploads/certificates/cert-phyto-import.svg', N'PHYTO-NZ-2026-77812', N'93616', 6, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Đủ tờ khai hải quan, giấy kiểm dịch thực vật New Zealand, mã PLU đầu 9 (Organic), lưu Kho lạnh sâu 2°C.', NULL, 1.5, N'Imported_Official', 28.5, 50.0, N'DeepCold_Import'),
-(6, N'Recalled', '2026-12-10T08:00:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-ND-OLD-EXPIRED', 2, N'HD-DLX-2026/099', '2026-12-10T07:30:00.0000000', N'warehouse01', NULL, N'MGSIG-47974E16DE0E848EAA09D4797E0DCF73', 5.0, '2026-12-20T00:00:00.0000000', NULL, N'VN-68-DALAT-DL09', '2026-12-10T00:00:00.0000000', 15.0, NULL, NULL, NULL, NULL, 3, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), NULL, N'Lô hàng đã quá hạn sử dụng ngày 20/12/2026 - Đã xuất hủy 5 hộp tồn cuối và khóa mã QR.', 10.0, N'Domestic_Partner', 0.0, 0.0, N'Cool_VietGAP');
+VALUES (3, N'Approved', '2026-12-22T14:15:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-ND-202612-01', 2, N'HD-DLX-2026/128', '2026-12-22T13:00:00.0000000', N'warehouse01', NULL, N'MGSIG-B108E79A511B2F6913A0DA11EE055DE7', 0.0, '2027-01-05T00:00:00.0000000', NULL, N'VN-68-DALAT-DL09', '2026-12-22T00:00:00.0000000', 40.0, NULL, NULL, NULL, NULL, 3, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Hợp đồng HTX Đà Lạt Xanh hợp lệ, chứng nhận Vinacontrol khớp phạm vi Cà chua bi.', NULL, 0.0, N'Domestic_Partner', 20.0, 20.0, N'Cool_VietGAP'),
+(4, N'Approved', '2026-12-20T10:00:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-NK-202612-01', 3, NULL, '2026-12-20T09:00:00.0000000', N'warehouse02', N'TK-105889234110/NK', N'MGSIG-F7CF522E424CC015EA6F8E24FD48CD39', 0.0, '2027-02-15T00:00:00.0000000', NULL, NULL, '2026-12-20T00:00:00.0000000', 80.0, N'New Zealand', N'/uploads/certificates/cert-phyto-import.svg', N'PHYTO-NZ-2026-77812', N'93616', 6, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Đủ tờ khai hải quan, giấy kiểm dịch thực vật New Zealand, mã PLU đầu 9 (Organic), lưu Kho lạnh sâu 2°C.', NULL, 1.5, N'Imported_Official', 28.5, 50.0, N'DeepCold_Import'),
+(6, N'Recalled', '2026-12-10T08:00:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-ND-OLD-EXPIRED', 2, N'HD-DLX-2026/099', '2026-12-10T07:30:00.0000000', N'warehouse01', NULL, N'MGSIG-369A350C0BD8B0B9FBF10D175F045BAA', 5.0, '2026-12-20T00:00:00.0000000', NULL, N'VN-68-DALAT-DL09', '2026-12-10T00:00:00.0000000', 15.0, NULL, NULL, NULL, NULL, 3, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), NULL, N'Lô hàng đã quá hạn sử dụng ngày 20/12/2026 - Đã xuất hủy 5 hộp tồn cuối và khóa mã QR.', 10.0, N'Domestic_Partner', 0.0, 0.0, N'Cool_VietGAP');
 IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'BatchId', N'ApprovalStatus', N'ApprovedAt', N'ApprovedByFullName', N'ApprovedByUserId', N'ApprovedByUsername', N'BatchCode', N'CertificateId', N'ContractNo', N'CreatedAt', N'CreatedByUsername', N'CustomsDeclarationNo', N'DigitalStampHash', N'DisposedQty', N'ExpiryDate', N'FarmingLogId', N'GrowingAreaCode', N'HarvestOrImportDate', N'InitialQty', N'OriginCountry', N'PhytosanitaryImageUrl', N'PhytosanitaryNo', N'PluCode', N'ProductId', N'QcCheckedAcreage', N'QcCheckedExpiry', N'QcCheckedOrganization', N'QcCheckedScope', N'QcReviewNotes', N'RecallOrDisposalReason', N'SoldQty', N'SourceType', N'Tier1Qty', N'Tier2Qty', N'Tier2StorageZone') AND [object_id] = OBJECT_ID(N'[Batches]'))
     SET IDENTITY_INSERT [Batches] OFF;
 GO
@@ -310,8 +310,8 @@ GO
 IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'BatchId', N'ApprovalStatus', N'ApprovedAt', N'ApprovedByFullName', N'ApprovedByUserId', N'ApprovedByUsername', N'BatchCode', N'CertificateId', N'ContractNo', N'CreatedAt', N'CreatedByUsername', N'CustomsDeclarationNo', N'DigitalStampHash', N'DisposedQty', N'ExpiryDate', N'FarmingLogId', N'GrowingAreaCode', N'HarvestOrImportDate', N'InitialQty', N'OriginCountry', N'PhytosanitaryImageUrl', N'PhytosanitaryNo', N'PluCode', N'ProductId', N'QcCheckedAcreage', N'QcCheckedExpiry', N'QcCheckedOrganization', N'QcCheckedScope', N'QcReviewNotes', N'RecallOrDisposalReason', N'SoldQty', N'SourceType', N'Tier1Qty', N'Tier2Qty', N'Tier2StorageZone') AND [object_id] = OBJECT_ID(N'[Batches]'))
     SET IDENTITY_INSERT [Batches] ON;
 INSERT INTO [Batches] ([BatchId], [ApprovalStatus], [ApprovedAt], [ApprovedByFullName], [ApprovedByUserId], [ApprovedByUsername], [BatchCode], [CertificateId], [ContractNo], [CreatedAt], [CreatedByUsername], [CustomsDeclarationNo], [DigitalStampHash], [DisposedQty], [ExpiryDate], [FarmingLogId], [GrowingAreaCode], [HarvestOrImportDate], [InitialQty], [OriginCountry], [PhytosanitaryImageUrl], [PhytosanitaryNo], [PluCode], [ProductId], [QcCheckedAcreage], [QcCheckedExpiry], [QcCheckedOrganization], [QcCheckedScope], [QcReviewNotes], [RecallOrDisposalReason], [SoldQty], [SourceType], [Tier1Qty], [Tier2Qty], [Tier2StorageZone])
-VALUES (1, N'Approved', '2026-12-23T08:30:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-VG-202612-01', 1, NULL, '2026-12-23T07:15:00.0000000', N'farm01', NULL, N'MGSIG-00583351DBA215E60B993B70050C8086', 0.0, '2026-12-30T00:00:00.0000000', 1, N'VN-79-CUCHI-MG01', '2026-12-23T00:00:00.0000000', 30.0, NULL, NULL, NULL, NULL, 1, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Đã đối chiếu sổ canh tác LUONG-A01 (đủ 7 ngày cách ly) và chứng nhận TQC còn hiệu lực.', NULL, 2.0, N'SelfGrown_VietGAP', 18.0, 10.0, N'Cool_VietGAP'),
-(2, N'Approved', '2026-12-24T09:00:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-VG-202612-02', 1, NULL, '2026-12-24T08:00:00.0000000', N'farm01', NULL, N'MGSIG-CF16F2A6C2886CEF31B0E492673768E1', 0.0, '2027-01-04T00:00:00.0000000', 1, N'VN-79-CUCHI-MG01', '2026-12-24T00:00:00.0000000', 25.0, NULL, NULL, NULL, NULL, 1, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Đạt chuẩn VietGAP TQC, lưu kho mát Tầng 2 chờ xuất FEFO sau LOT-VG-202612-01.', NULL, 0.0, N'SelfGrown_VietGAP', 0.0, 25.0, N'Cool_VietGAP'),
+VALUES (1, N'Approved', '2026-12-23T08:30:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-VG-202612-01', 1, NULL, '2026-12-23T07:15:00.0000000', N'farm01', NULL, N'MGSIG-E4D15B760B3462D59592DB002CA42843', 0.0, '2026-12-30T00:00:00.0000000', 1, N'VN-79-CUCHI-MG01', '2026-12-23T00:00:00.0000000', 30.0, NULL, NULL, NULL, NULL, 1, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Đã đối chiếu sổ canh tác LUONG-A01 (đủ 7 ngày cách ly) và chứng nhận TQC còn hiệu lực.', NULL, 2.0, N'SelfGrown_VietGAP', 18.0, 10.0, N'Cool_VietGAP'),
+(2, N'Approved', '2026-12-24T09:00:00.0000000', N'Lê Thanh Kiểm (Trưởng bộ phận QC)', 4, N'qc01', N'LOT-VG-202612-02', 1, NULL, '2026-12-24T08:00:00.0000000', N'farm01', NULL, N'MGSIG-95842102C97B28BDF77EB3A431E4352F', 0.0, '2027-01-04T00:00:00.0000000', 1, N'VN-79-CUCHI-MG01', '2026-12-24T00:00:00.0000000', 25.0, NULL, NULL, NULL, NULL, 1, CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), CAST(1 AS bit), N'Đạt chuẩn VietGAP TQC, lưu kho mát Tầng 2 chờ xuất FEFO sau LOT-VG-202612-01.', NULL, 0.0, N'SelfGrown_VietGAP', 0.0, 25.0, N'Cool_VietGAP'),
 (5, N'Pending_QC', NULL, NULL, NULL, NULL, N'LOT-VG-202612-03', 1, NULL, '2026-12-25T16:00:00.0000000', N'farm02', NULL, NULL, 0.0, '2027-01-03T00:00:00.0000000', 2, N'VN-79-CUCHI-MG01', '2026-12-25T00:00:00.0000000', 35.0, NULL, NULL, NULL, NULL, 2, CAST(0 AS bit), CAST(0 AS bit), CAST(0 AS bit), CAST(0 AS bit), NULL, NULL, 0.0, N'SelfGrown_VietGAP', 0.0, 0.0, N'Cool_VietGAP');
 IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'BatchId', N'ApprovalStatus', N'ApprovedAt', N'ApprovedByFullName', N'ApprovedByUserId', N'ApprovedByUsername', N'BatchCode', N'CertificateId', N'ContractNo', N'CreatedAt', N'CreatedByUsername', N'CustomsDeclarationNo', N'DigitalStampHash', N'DisposedQty', N'ExpiryDate', N'FarmingLogId', N'GrowingAreaCode', N'HarvestOrImportDate', N'InitialQty', N'OriginCountry', N'PhytosanitaryImageUrl', N'PhytosanitaryNo', N'PluCode', N'ProductId', N'QcCheckedAcreage', N'QcCheckedExpiry', N'QcCheckedOrganization', N'QcCheckedScope', N'QcReviewNotes', N'RecallOrDisposalReason', N'SoldQty', N'SourceType', N'Tier1Qty', N'Tier2Qty', N'Tier2StorageZone') AND [object_id] = OBJECT_ID(N'[Batches]'))
     SET IDENTITY_INSERT [Batches] OFF;
@@ -454,3 +454,58 @@ CREATE UNIQUE INDEX [IX_Users_Username] ON [Users] ([Username]);
 GO
 
 
+
+-- =============================================================================
+-- BUOI 5: STORED PROCEDURES BAO CAO DOANH THU CA BAN & TOP 5 SAN PHAM MOC GARDEN
+-- =============================================================================
+CREATE OR ALTER PROCEDURE sp_GetRevenueByCashier
+              AS
+              BEGIN
+                  SET NOCOUNT ON;
+                  SELECT
+                      CashierUsername,
+                      COUNT(OrderId) AS TotalOrders,
+                      ISNULL(SUM(FinalAmount), 0) AS TotalRevenue,
+                      ISNULL(SUM(RewardPoints), 0) AS TotalPointsAwarded
+                  FROM Orders
+                  GROUP BY CashierUsername
+                  ORDER BY TotalRevenue DESC;
+              END
+GO
+
+CREATE OR ALTER PROCEDURE sp_GetRevenueByDateRange
+                  @FromDate DATETIME,
+                  @ToDate DATETIME
+              AS
+              BEGIN
+                  SET NOCOUNT ON;
+                  SELECT
+                      CashierUsername,
+                      COUNT(OrderId) AS TotalOrders,
+                      ISNULL(SUM(FinalAmount), 0) AS TotalRevenue,
+                      ISNULL(SUM(RewardPoints), 0) AS TotalPointsAwarded
+                  FROM Orders
+                  WHERE CreatedDate >= @FromDate AND CreatedDate <= @ToDate
+                  GROUP BY CashierUsername
+                  ORDER BY TotalRevenue DESC;
+              END
+GO
+
+CREATE OR ALTER PROCEDURE sp_GetTop5SellingProducts
+              AS
+              BEGIN
+                  SET NOCOUNT ON;
+                  SELECT TOP 5
+                      p.ProductId,
+                      p.SkuBarcode AS Barcode,
+                      p.ProductName,
+                      p.SaleMode,
+                      p.UnitName,
+                      ISNULL(SUM(od.Quantity), 0) AS TotalQuantitySold,
+                      ISNULL(SUM(od.LineTotal), 0) AS TotalRevenue
+                  FROM OrderDetails od
+                  INNER JOIN Products p ON od.ProductId = p.ProductId
+                  GROUP BY p.ProductId, p.SkuBarcode, p.ProductName, p.SaleMode, p.UnitName
+                  ORDER BY TotalRevenue DESC, TotalQuantitySold DESC;
+              END
+GO

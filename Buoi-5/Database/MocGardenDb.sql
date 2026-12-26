@@ -1,4 +1,16 @@
-﻿IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+﻿-- =============================================================================
+-- Ho ten sinh vien: Phung Van Hieu | MSSV: 2124110192
+-- Chu de: Tiem Rau cu qua sach Moc Garden (CSDL: PhungVanHieuMocGardenDb)
+-- Mo ta: Script T-SQL khoi tao toan bo CSDL 6 bang 3NF, Seed Data & 3 Stored Procedures Buoi 5
+-- =============================================================================
+IF DB_ID(N'PhungVanHieuMocGardenDb') IS NULL
+    CREATE DATABASE [PhungVanHieuMocGardenDb];
+GO
+
+USE [PhungVanHieuMocGardenDb];
+GO
+
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
 BEGIN
     CREATE TABLE [__EFMigrationsHistory] (
         [MigrationId] nvarchar(150) NOT NULL,
